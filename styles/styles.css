@@ -443,6 +443,7 @@ main .section.p-bottom-30 {
   padding-bottom: var(--space-l);
 }
 
+
 /*
  * Story cards: the tile shared by the article-list and story-listing blocks (source .tiles).
  * The blocks add these classes and keep only their own layout differences.
@@ -737,3 +738,51 @@ body.bsc main > .section:has(+ .section:last-child:empty) {
 body.bsc main > .columns-curve-container + .section:has(> .columns-wrapper > .columns.alternating) {
   margin-top: var(--section-spacing-wide);
 }
+
+/*
+ * Section Metadata `spacing` (100–800): the author's gap above and below one section.
+ * scripts.js adds `section-spacing` to sections with a valid value. The value overrides the
+ * design gaps (including the special ones around heroes, galleries and story panels, and the
+ * brand themes), so `!important` is used: an explicit author choice wins. Margins collapse,
+ * so the neighbours give up their margin on the facing side, and the facing content margins
+ * (the first or last paragraph or block, which would pass through the section edge) are
+ * removed: the chosen value is the visible gap. When both neighbours set a value, the larger
+ * one wins.
+ */
+/* stylelint-disable no-descending-specificity -- these override by `!important`, not order */
+main > .section.section-spacing[data-spacing='100'] { margin-block: var(--section-gap-100) !important; }
+main > .section.section-spacing[data-spacing='200'] { margin-block: var(--section-gap-200) !important; }
+main > .section.section-spacing[data-spacing='300'] { margin-block: var(--section-gap-300) !important; }
+main > .section.section-spacing[data-spacing='400'] { margin-block: var(--section-gap-400) !important; }
+main > .section.section-spacing[data-spacing='500'] { margin-block: var(--section-gap-500) !important; }
+main > .section.section-spacing[data-spacing='600'] { margin-block: var(--section-gap-600) !important; }
+main > .section.section-spacing[data-spacing='700'] { margin-block: var(--section-gap-700) !important; }
+main > .section.section-spacing[data-spacing='800'] { margin-block: var(--section-gap-800) !important; }
+
+main > .section:not(.section-spacing):has(+ .section-spacing) {
+  margin-bottom: 0 !important;
+}
+
+main > .section-spacing + .section:not(.section-spacing) {
+  margin-top: 0 !important;
+}
+
+main > .section:has(+ .section-spacing) > div:last-child,
+main > .section:has(+ .section-spacing) > div:last-child > :last-child,
+main > .section-spacing > div:last-child,
+main > .section-spacing > div:last-child > :last-child {
+  margin-bottom: 0 !important;
+}
+
+main > .section-spacing + .section > div:first-child,
+main > .section-spacing + .section > div:first-child > :first-child,
+main > .section-spacing > div:first-child,
+main > .section-spacing > div:first-child > :first-child {
+  margin-top: 0 !important;
+}
+
+/* a story header pulls the next section up (negative margin); not when that section sets a gap */
+main > .section:has(+ .section-spacing) .article-header {
+  margin-bottom: 0;
+}
+/* stylelint-enable no-descending-specificity */
