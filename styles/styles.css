@@ -627,8 +627,10 @@ body.blog-article main .default-content-wrapper p > picture img {
 }
 
 /* "Find Your Next Role" (source .article-action): centered, 20px padding above and
-   below, so 40px under a paragraph and 20px under a table */
-body.blog-article main .default-content-wrapper > p.button-wrapper:last-child {
+   below, so 40px under a paragraph and 20px under a table (second selector: the DA editor,
+   which wraps each paragraph in a .prosemirror-editor box) */
+body.blog-article main .default-content-wrapper > p.button-wrapper:last-child,
+body.blog-article main .default-content-wrapper > .prosemirror-editor:last-child p.button-wrapper {
   margin: 0 0 var(--space-m);
   padding-top: var(--space-m);
   text-align: center;
@@ -687,29 +689,42 @@ body.blog-article.article-wide main > .section:not(.article-header-container, .a
 }
 
 /* section heading with a single "View More Stories" link (source .contentSection-header):
-   heading left, link right and bottom-aligned at every viewport */
-main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) {
+   heading left, link right and bottom-aligned at every viewport. The second selector of each
+   rule is the DA editor, which wraps the heading and the paragraph in .prosemirror-editor boxes
+   (those boxes are then the flex items) */
+main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child),
+main .section.article-list-container > .default-content-wrapper:has(> .prosemirror-editor h2):has(> .prosemirror-editor:last-child p > a:only-child) {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   margin-bottom: var(--space-l);
 }
 
-main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) > * {
+main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) > *,
+main .section.article-list-container > .default-content-wrapper:has(> .prosemirror-editor h2):has(> .prosemirror-editor:last-child p > a:only-child) > *,
+main .section.article-list-container > .default-content-wrapper:has(> .prosemirror-editor h2):has(> .prosemirror-editor:last-child p > a:only-child) .prosemirror-editor :is(h2, p) {
   margin: 0;
 }
 
-main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) > h2 {
+main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) > h2,
+main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) .prosemirror-editor h2,
+main .section.article-list-container > .default-content-wrapper:has(> .prosemirror-editor h2):has(> .prosemirror-editor:last-child p > a:only-child) > .prosemirror-editor:has(h2),
+main .section.article-list-container > .default-content-wrapper:has(> .prosemirror-editor h2):has(> .prosemirror-editor:last-child p > a:only-child) .prosemirror-editor h2 {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) > p {
+main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) > p,
+main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) .prosemirror-editor p,
+main .section.article-list-container > .default-content-wrapper:has(> .prosemirror-editor h2):has(> .prosemirror-editor:last-child p > a:only-child) > .prosemirror-editor:last-child,
+main .section.article-list-container > .default-content-wrapper:has(> .prosemirror-editor h2):has(> .prosemirror-editor:last-child p > a:only-child) .prosemirror-editor:last-child p {
   flex-shrink: 0;
   white-space: nowrap;
 }
 
-main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) > p > a {
+main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) > p > a,
+main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) .prosemirror-editor p > a,
+main .section.article-list-container > .default-content-wrapper:has(> .prosemirror-editor h2):has(> .prosemirror-editor:last-child p > a:only-child) .prosemirror-editor:last-child p > a {
   display: block;
   font-size: var(--heading-font-size-m);
   font-weight: var(--font-weight-strong);
@@ -717,7 +732,9 @@ main .section.article-list-container > .default-content-wrapper:has(> h2 + p:las
   text-decoration: none;
 }
 
-main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) > p > a::after {
+main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) > p > a::after,
+main .section.article-list-container > .default-content-wrapper:has(> h2 + p:last-child > a:only-child) .prosemirror-editor p > a::after,
+main .section.article-list-container > .default-content-wrapper:has(> .prosemirror-editor h2):has(> .prosemirror-editor:last-child p > a:only-child) .prosemirror-editor:last-child p > a::after {
   content: '\203A';
   margin-left: var(--link-chevron-gap);
 }
@@ -747,7 +764,8 @@ body.bsc main > .columns-curve-container + .section:has(> .columns-wrapper > .co
  * so the neighbours give up their margin on the facing side, and the facing content margins
  * (the first or last paragraph or block, which would pass through the section edge) are
  * removed: the chosen value is the visible gap. When both neighbours set a value, the larger
- * one wins.
+ * one wins. The .prosemirror-editor selectors do the same inside the DA editor, which wraps
+ * each paragraph and heading in its own box.
  */
 /* stylelint-disable no-descending-specificity -- these override by `!important`, not order */
 main > .section.section-spacing[data-spacing='100'] { margin-block: var(--section-gap-100) !important; }
@@ -769,15 +787,19 @@ main > .section-spacing + .section:not(.section-spacing) {
 
 main > .section:has(+ .section-spacing) > div:last-child,
 main > .section:has(+ .section-spacing) > div:last-child > :last-child,
+main > .section:has(+ .section-spacing) > div:last-child > .prosemirror-editor:last-child :is(p, h1, h2, h3, h4, h5, h6, ol, ul),
 main > .section-spacing > div:last-child,
-main > .section-spacing > div:last-child > :last-child {
+main > .section-spacing > div:last-child > :last-child,
+main > .section-spacing > div:last-child > .prosemirror-editor:last-child :is(p, h1, h2, h3, h4, h5, h6, ol, ul) {
   margin-bottom: 0 !important;
 }
 
 main > .section-spacing + .section > div:first-child,
 main > .section-spacing + .section > div:first-child > :first-child,
+main > .section-spacing + .section > div:first-child > .prosemirror-editor:first-child :is(p, h1, h2, h3, h4, h5, h6, ol, ul),
 main > .section-spacing > div:first-child,
-main > .section-spacing > div:first-child > :first-child {
+main > .section-spacing > div:first-child > :first-child,
+main > .section-spacing > div:first-child > .prosemirror-editor:first-child :is(p, h1, h2, h3, h4, h5, h6, ol, ul) {
   margin-top: 0 !important;
 }
 
