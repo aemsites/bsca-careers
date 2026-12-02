@@ -98,6 +98,8 @@
 
 .cards.feature-links .cards-card-body h3 {
   margin: 0 0 var(--card-spacing);
+  font-size: var(--heading-font-size-l);
+  line-height: var(--body-line-height);
 }
 
 .cards.feature-links .cards-card-body p {
@@ -268,6 +270,7 @@ main .cards.feature-links .cards-card-cta a:any-link {
 
 .cards.video-tiles .cards-card-body h3 {
   color: var(--color-on-band-accent);
+  font-size: var(--heading-font-size-l);
   line-height: var(--heading-line-height);
 }
 

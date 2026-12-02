@@ -518,6 +518,7 @@ main .section.p-bottom-30 {
 .story-card-title {
   margin: 0 0 var(--space-l);
   color: var(--color-link);
+  font-family: var(--font-heading);
   font-size: var(--heading-font-size-l);
   line-height: var(--line-height-snug);
 }
