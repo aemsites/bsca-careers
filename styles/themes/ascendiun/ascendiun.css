@@ -154,7 +154,8 @@ body {
   --body-font-size-xs: 1.4rem;
   --body-line-height: 1.34; /* 24px on 18px */
 
-  /* heading sizes (source, from 1440px: 64px hero, 40px section heading, 24px company name) */
+  /* heading sizes (source, from 1440px: 40px section heading, 24px company name); the H1 is 36px
+     at every width (client request) */
   --heading-font-size-xxl: 3.6rem;
   --heading-font-size-xl: 4rem;
   --heading-font-size-l: 2.4rem;
@@ -188,10 +189,10 @@ body {
   --transition-duration-medium: 0s;
 }
 
-/* breakpoint-exception: source sizes between 1024 and 1439px (56px hero, 32px headings) */
+/* breakpoint-exception: source sizes between 1024 and 1439px (32px headings); the H1 stays
+   36px at every width (client request) */
 @media (width < 1440px) {
   body {
-    --heading-font-size-xxl: 5.6rem;
     --heading-font-size-xl: 3.2rem;
     --nav-logo-width: 170px; /* guideline minimum on the web; leaves room for the nav links and CTA */
   }
@@ -200,7 +201,6 @@ body {
 /* breakpoint-exception: source sizes between 768 and 1023px */
 @media (width < 1024px) {
   body {
-    --heading-font-size-xxl: 4rem;
     --body-font-size-m: 1.6rem;
     --body-line-height: 1.5; /* 24px on 16px */
   }
