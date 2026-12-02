@@ -14,7 +14,7 @@ No variations.
 
 ## Layout
 
-Adjacent Quote blocks in the same section stack below 900px and sit in centered columns from 900px. The section heading stays on its own row above the quotes, including on wide and ultrawide monitors. Portrait sizes and quotation typography are unchanged.
+Adjacent Quote blocks in the same section stack below 992px and sit side by side in centered columns (up to three per row) from 992px. The section heading stays on its own row above the quotes, including on wide and ultrawide monitors. Portrait sizes and quotation typography are unchanged.
 
 ## Universal Editor fields
 
