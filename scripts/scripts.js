@@ -413,6 +413,24 @@ function decorateSectionMetadata(main) {
   });
 }
 
+/** Section Metadata `spacing` values, matched by the `--section-gap-*` sizes in brand.css. */
+const SECTION_SPACING = ['100', '200', '300', '400', '500', '600', '700', '800'];
+
+/**
+ * Marks sections with a valid Section Metadata `spacing` value (`data-spacing`, set by the
+ * server or decorateSectionMetadata) with the `section-spacing` class; styles.css sets the
+ * gap. Other values are ignored, so the section keeps its normal gap.
+ * @param {Element} main The main element
+ */
+function decorateSectionSpacing(main) {
+  main.querySelectorAll(':scope > div.section[data-spacing]').forEach((section) => {
+    const value = String(section.dataset.spacing).trim();
+    if (!SECTION_SPACING.includes(value)) return;
+    section.dataset.spacing = value;
+    section.classList.add('section-spacing');
+  });
+}
+
 /**
  * Splits a media + text block (Hero, Banner): the picture and the content cell (the first cell
  * with text: heading, copy or CTA). Without a picture the block gets `no-image`.
@@ -609,6 +627,7 @@ export function decorateMain(main) {
   buildAutoBlocks(main);
   decorateSections(main);
   decorateSectionMetadata(main);
+  decorateSectionSpacing(main);
   if (toClassName(getPageMetadata('template')) === 'blog-article') {
     main.querySelectorAll('.default-content-wrapper p:has(> picture) + p').forEach((p) => {
       const emphasis = p.firstElementChild;
