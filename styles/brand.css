@@ -309,6 +309,7 @@
   --font-weight-body: 300; /* Fieldwork Light */
   --font-weight-heading: 600; /* section and card headings: Fieldwork DemiBold */
   --font-weight-display: 600; /* page titles (h1), large hero headings, FAQ questions */
+  --font-weight-heading-light: 200;
 
   /* UI font weights: fixed steps for labels, buttons, nav and bold copy */
   --font-weight-regular: 400; /* drawer sub-links */
@@ -357,7 +358,7 @@
   --link-chevron-gap: 6px; /* "View More Stories" link to its chevron */
 
   /* heading sizes */
-  --heading-font-size-xxl: 4.2rem; /* h1 page title (display font) */
+  --heading-font-size-xxl: 3.6rem; /* h1 page title (display font) */
   --heading-font-size-xl: 3.2rem; /* h2 section title */
   --heading-font-size-l: 2.4rem; /* h3 card title */
   --heading-font-size-m: 1.8rem; /* h4 / tile title */
