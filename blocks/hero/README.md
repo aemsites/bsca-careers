@@ -17,7 +17,7 @@ Single block table. Content: row 1: background image; row 2: heading (H1 or H2) 
 
 Page headers (H1 and intro text beside a photo with a curved corner) are the **Columns (curve)** block, formerly Hero (page).
 
-Ascendiun's hero uses the existing heading sizes and line height from `styles/themes/ascendiun/ascendiun.css`. Its CTA text uses the existing `--heading-font-size-s` scale token (18px at all widths). The block does not redefine the theme's typography or change the authored heading or links.
+The hero title takes the global heading styles for its level (font, size, weight and line height from `styles/styles.css` and the brand tokens): an H1 uses `--heading-font-size-xxl` (3.6rem on Blue Shield and Ascendiun), an H2 or H3 the section-heading size with the light weight `--font-weight-heading-light`. The block only adds the colour on the photo, the text shadow, the letter spacing and the text transform. Ascendiun's hero uses the existing heading sizes and line height from `styles/themes/ascendiun/ascendiun.css`. Its CTA text uses the existing `--heading-font-size-s` scale token (18px at all widths). The block does not redefine the theme's typography or change the authored heading or links.
 
 ## Hero or Banner?
 

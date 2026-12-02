@@ -101,7 +101,7 @@ footer .footer-notice p {
   margin-bottom: var(--space-xs);
 }
 
-footer .footer-link-group > p {
+footer :is(.footer-link-group, .footer-link-group .prosemirror-editor) > p {
   margin-bottom: var(--space-xs);
 }
 
@@ -315,7 +315,7 @@ footer .footer-wrapper-inner:has(.footer-brand + .footer-links) .footer-link-gro
   padding: 0;
 }
 
-footer .footer-wrapper-inner:has(.footer-brand + .footer-links) .footer-link-group > p {
+footer .footer-wrapper-inner:has(.footer-brand + .footer-links) :is(.footer-link-group, .footer-link-group .prosemirror-editor) > p {
   margin: 0 0 var(--footer-simple-heading-gap);
   color: var(--color-text);
   font-size: var(--body-font-size-s);
@@ -324,12 +324,12 @@ footer .footer-wrapper-inner:has(.footer-brand + .footer-links) .footer-link-gro
   letter-spacing: var(--tracking-tight);
 }
 
-body.stellarus footer .footer-wrapper-inner:has(.footer-brand + .footer-links) .footer-link-group > h3 {
+body.stellarus footer .footer-wrapper-inner:has(.footer-brand + .footer-links) :is(.footer-link-group, .footer-link-group .prosemirror-editor) > h3 {
   margin: 0 0 var(--footer-simple-heading-gap);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--body-font-size-s);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-heading-light); /* H3 weight 200 on every brand (client request) */
   line-height: var(--line-height-tight);
   letter-spacing: var(--tracking-tight);
   text-transform: none;
@@ -361,7 +361,7 @@ footer .footer-wrapper-inner:has(.footer-brand + .footer-links) .footer-brand {
 }
 
 /* logo row: 28px mark (+ the site name, when the fragment has one in the link) */
-footer .footer-wrapper-inner:has(.footer-brand + .footer-links) .footer-brand > p:has(img) {
+footer .footer-wrapper-inner:has(.footer-brand + .footer-links) :is(.footer-brand, .footer-brand .prosemirror-editor) > p:has(img) {
   display: flex;
   align-items: center;
   min-height: calc(var(--heading-font-size-m) * var(--line-height-loose)); /* one site-name line */
@@ -386,7 +386,7 @@ footer .footer-wrapper-inner:has(.footer-brand + .footer-links) .footer-brand im
   object-fit: contain;
 }
 
-footer .footer-wrapper-inner:has(.footer-brand + .footer-links) .footer-brand > p:not(:has(img)) {
+footer .footer-wrapper-inner:has(.footer-brand + .footer-links) :is(.footer-brand, .footer-brand .prosemirror-editor) > p:not(:has(img)) {
   font-size: var(--body-font-size-xs);
   line-height: var(--line-height-relaxed);
   text-wrap: pretty;
