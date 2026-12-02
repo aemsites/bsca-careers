@@ -88,7 +88,6 @@ footer .footer-notice h2 {
   color: var(--footer-text);
   font-family: var(--font-body);
   font-size: var(--body-font-size-s);
-  font-weight: var(--font-weight-bold);
   line-height: var(--heading-line-height);
   letter-spacing: normal;
   text-transform: none;

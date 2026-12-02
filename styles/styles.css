@@ -518,9 +518,7 @@ main .section.p-bottom-30 {
 .story-card-title {
   margin: 0 0 var(--space-l);
   color: var(--color-link);
-  font-family: var(--font-heading);
   font-size: var(--heading-font-size-l);
-  font-weight: var(--font-weight-heading);
   line-height: var(--line-height-snug);
 }
 
@@ -602,7 +600,6 @@ body.blog-article main > .section > div {
 body.blog-article main > .section:not(.article-list-container) .default-content-wrapper :is(h2, h3) {
   margin-bottom: var(--space-2xs);
   font-size: var(--article-subhead-font-size);
-  font-weight: var(--font-weight-medium);
   line-height: var(--heading-line-height);
 }
 
