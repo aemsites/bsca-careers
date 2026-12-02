@@ -121,8 +121,8 @@ body {
   --button-on-dark-secondary-border-color: #fff;
   --button-on-dark-secondary-hover-border-color: #fff;
 
-  /* heroes (source: 906px wide 64px / 72px headline over the photo) */
-  --hero-title-max-width: 906px;
+  /* heroes: the headline over the photo uses the shared 450px width (brand.css), as on Blue
+     Shield, now that the H1 is 36px (client request; the source was 906px for a 64px headline) */
   --hero-title-line-height: 1.125;
   --hero-centered-title-size: var(--heading-font-size-xxl);
   --hero-centered-title-weight: 300;
