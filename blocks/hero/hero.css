@@ -47,18 +47,11 @@ main .section > .hero-wrapper {
   text-align: center;
 }
 
-.hero:not(.centered) .hero-content h1 {
-  font-size: var(--heading-font-size-xxl);
-}
-
 .hero:not(.centered) .hero-content h1,
 .hero:not(.centered) .hero-content h2 {
   max-width: var(--hero-title-max-width);
   margin: 0;
   color: var(--color-on-media);
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-display);
-  line-height: var(--hero-title-line-height);
   letter-spacing: var(--display-tracking);
   text-transform: var(--display-transform);
   text-shadow: var(--shadow-text-on-media);
@@ -128,10 +121,6 @@ main .section > .hero-wrapper {
   max-width: var(--hero-centered-title-max-width);
   margin: 0 auto var(--hero-centered-title-gap);
   color: var(--color-text);
-  font-family: var(--font-display);
-  font-size: var(--hero-centered-title-size);
-  font-weight: var(--hero-centered-title-weight);
-  line-height: var(--hero-centered-title-line-height);
   letter-spacing: var(--display-tracking);
   text-transform: var(--display-transform);
   position: relative;

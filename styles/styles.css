@@ -102,12 +102,16 @@ h1 {
   text-transform: var(--display-transform);
 }
 
-h2 { font-size: var(--heading-font-size-xl); }
+h2 {
+  font-size: var(--heading-font-size-xl);
+  font-weight: var(--font-weight-heading-light);
+}
 
 h3 {
   margin-bottom: var(--space-s);
   font-size: var(--heading-font-size-l);
   line-height: var(--line-height-snug);
+  font-weight: var(--font-weight-heading-light);
 }
 
 h4 {
