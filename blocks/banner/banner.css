@@ -123,8 +123,11 @@ body.bsc main > .section.blue:has(> .banner-wrapper:only-child > .banner.stateme
   color: inherit;
   font-family: var(--font-heading);
   font-size: var(--heading-font-size-l);
-  font-weight: var(--font-weight-heading);
   line-height: var(--heading-line-height);
+}
+
+.banner.statement .banner-content :is(p, h1, h4, h5, h6) {
+  font-weight: var(--font-weight-heading);
 }
 
 .banner.statement .banner-content a:any-link {
