@@ -464,9 +464,14 @@ header nav[aria-expanded='true'] .nav-overlay {
 }
 
 /* a nav without a utility section (3 sections) on Blue Shield or Ascendiun keeps its normal
-   header; only the empty top bar is hidden */
+   header; only the empty top bar is hidden, and the header gives back the room reserved for it */
 header .nav-row-utility:empty {
   display: none;
+}
+
+body:not(.stellarus) header:has(.nav-row-utility:empty) {
+  --nav-height: var(--nav-height-no-utility);
+  --nav-height-scrolled: var(--nav-height-no-utility);
 }
 
 /*
