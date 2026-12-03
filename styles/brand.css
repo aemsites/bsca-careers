@@ -409,6 +409,7 @@
   --nav-desktop-min-width: 1200px; /* header.js: desktop navigation from this width */
   --article-max-width: 960px;
   --nav-height: 82px; /* full header height, reserved before the header loads */
+  --nav-height-no-utility: var(--nav-height); /* the header once loaded, when the nav has no utility links */
 
   /* shapes */
   --radius-button: 22.56px;
@@ -510,6 +511,7 @@
 @media (width >= 992px) {
   :root {
     --nav-height: 134px; /* utility row 49px + main row 83px + 2px border */
+    --nav-height-no-utility: 85px; /* main row 83px + 2px border: a nav without utility links */
   }
 }
 
