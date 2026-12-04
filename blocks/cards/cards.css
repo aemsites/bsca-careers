@@ -202,6 +202,7 @@ main .cards.feature-links .cards-card-cta a:any-link {
   height: auto;
   aspect-ratio: auto;
   object-fit: fill;
+  max-height: var(--control-size);
 }
 
 .cards.icon-tiles .cards-card-body {
