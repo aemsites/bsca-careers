@@ -201,7 +201,21 @@ header .nav-list {
   padding: var(--space-xs) 0;
 }
 
-header .nav-list .nav-item > a {
+header .nav-list button.nav-drop-trigger {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+header .nav-list button.nav-drop-trigger:focus-visible {
+  outline: var(--focus-outline-width) solid var(--color-focus);
+  outline-offset: var(--focus-outline-offset);
+}
+
+header .nav-list .nav-item > :is(a, button) {
   display: flex;
   align-items: center;
   padding: var(--space-3xs) var(--space-m);
@@ -404,7 +418,7 @@ header nav[aria-expanded='true'] .nav-overlay {
     padding: 0 var(--space-2xl);
   }
 
-  header .nav-list .nav-item > a {
+  header .nav-list .nav-item > :is(a, button) {
     position: relative;
     justify-content: center;
     height: 100%;
@@ -444,7 +458,7 @@ header nav[aria-expanded='true'] .nav-overlay {
   }
 
   /* notch under the open trigger */
-  header .nav-drop.is-open > a::before {
+  header .nav-drop.is-open > .nav-drop-trigger::before {
     content: '';
     position: absolute;
     bottom: 0;
@@ -611,7 +625,7 @@ body.stellarus header .nav-row-utility:empty + .nav-row-main .nav-list {
   padding: 0;
 }
 
-body.stellarus header .nav-row-utility:empty + .nav-row-main .nav-list .nav-item > a {
+body.stellarus header .nav-row-utility:empty + .nav-row-main .nav-list .nav-item > :is(a, button) {
   display: block;
   padding: var(--nav-bar-drawer-link-padding);
   border-radius: var(--radius-nav-item);
@@ -684,7 +698,7 @@ body.stellarus header .nav-row-utility:empty + .nav-row-main .nav-tools .nav-cta
 
   /* 16px link padding as on the source; it narrows below ~1010px so the 7 links fit
      between the brand and the CTA (the source lets them overlap the logo there) */
-  body.stellarus header .nav-row-utility:empty + .nav-row-main .nav-list .nav-item > a {
+  body.stellarus header .nav-row-utility:empty + .nav-row-main .nav-list .nav-item > :is(a, button) {
     height: auto;
     padding: var(--space-2xs) clamp(var(--space-2xs), calc((100vw - var(--nav-bar-link-squeeze-width)) / 14), var(--nav-bar-link-padding-inline));
     border-radius: var(--radius-button);
@@ -696,7 +710,7 @@ body.stellarus header .nav-row-utility:empty + .nav-row-main .nav-tools .nav-cta
     transition: color var(--transition-fast), background-color var(--transition-fast);
   }
 
-  body.stellarus header .nav-row-utility:empty + .nav-row-main .nav-list .nav-item > a:hover {
+  body.stellarus header .nav-row-utility:empty + .nav-row-main .nav-list .nav-item > :is(a, button):hover {
     color: var(--color-text);
     background-color: var(--color-surface);
   }

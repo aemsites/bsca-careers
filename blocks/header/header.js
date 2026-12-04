@@ -45,9 +45,18 @@ let dropdownCount = 0;
  * @param {Element} item the top-level <li>
  */
 function setupDropdown(item) {
-  const trigger = item.querySelector(':scope > a, :scope > p > a');
   const panel = item.querySelector(':scope > ul');
-  if (!trigger || !panel) return;
+  if (!panel) return;
+  let trigger = item.querySelector(':scope > a');
+  if (!trigger) {
+    const labelNodes = [...item.childNodes];
+    labelNodes.splice(labelNodes.indexOf(panel));
+    if (!labelNodes.some((node) => node.textContent.trim())) return;
+    trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.append(...labelNodes);
+    item.prepend(trigger);
+  }
   item.classList.add('nav-drop');
   panel.classList.add('nav-dropdown');
   trigger.classList.add('nav-drop-trigger');
@@ -58,6 +67,9 @@ function setupDropdown(item) {
     item.classList.toggle('is-open', open);
     trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
   };
+  if (trigger.tagName === 'BUTTON') {
+    trigger.addEventListener('click', () => { if (DESKTOP_QUERY.matches) setOpen(true); });
+  }
   item.addEventListener('mouseenter', () => { if (DESKTOP_QUERY.matches) setOpen(true); });
   item.addEventListener('mouseleave', () => { if (DESKTOP_QUERY.matches) setOpen(false); });
   // Esc returns focus to the trigger; that focus must not reopen the dropdown
@@ -232,7 +244,7 @@ export default async function decorate(block) {
     list?.querySelectorAll(':scope > li').forEach((li) => {
       li.classList.add('nav-item');
       // Document Authoring wraps list item text in a paragraph; unwrap it so items style alike
-      const para = li.querySelector(':scope > p:has(> a)');
+      const para = li.querySelector(':scope > p');
       if (para) para.replaceWith(...para.childNodes);
       setupDropdown(li);
     });
