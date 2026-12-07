@@ -6,7 +6,7 @@ Custom **image** block. Purpose: Inline story image that text wraps around, as o
 
 Model: `standalone`
 
-Single block table. Content: Block table 'Image (left)' or 'Image (right)' with one cell: the picture, optionally followed by a caption paragraph (italic). The block sits between default-content paragraphs of a story body; the text that follows it in the same section wraps beside it..
+Single block table. Content: one cell with the picture, optionally followed by a caption paragraph (italic). Without an option (`Image`) the picture is full width; `Image (left)` / `Image (right)` float it at 400px (`--image-width`) at every screen width, and the text that follows it in the same section wraps beside it. Place the block before the paragraphs that should wrap around it.
 
 ## Supported variations
 

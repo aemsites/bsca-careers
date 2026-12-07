@@ -6,7 +6,7 @@ Custom **table** block. Purpose: Tabular data, or a bordered callout box when th
 
 Model: `standalone`
 
-Single block table. Content: one block row per table row, one cell per column; the first row is the header unless the no-header class is set. A single-cell block renders as a callout.
+Single block table. Content: one block row per table row, one cell per column; with more than one row, the first row is the header unless the no-header class is set (a single row has no header). A single-cell block renders as a callout. Wide tables scroll sideways inside a focusable region named after the heading just before the block.
 
 ## Supported variations
 

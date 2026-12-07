@@ -16,8 +16,10 @@ Edge Delivery Services. Read a block first. Omissions are in the repo or known.
 - `fstab.yaml`, `helix-query.yaml`, `paths.json` are retired. Config lives at tools.aem.live.
 
 ## Remember
-- `npx -y @adobe/aem-cli up`: local code, previewed content.
-- Merging `main` ships code; content publishes separately.
-- A PR without a `{branch}--bsca-careers--blueshieldca.aem.page/{path}` link is rejected.
+- `npx -y @adobe/aem-cli up --url https://main--bsca-careers--blueshieldca.aem.page`: local code, previewed content (repoless site, so `--url` is needed).
+- Feature PRs go into `develop`; releases go `develop` → `stage` → `main` (RULES.md, "Branches and environments"). Merging into a branch ships its code to that branch's sites at once; content publishes separately.
+- A feature PR without a `{branch}--bsca-careers-develop--blueshieldca.aem.page/{path}` link is rejected (see the PR template).
+- Commit messages and branch names are checked by `tools/rules.mjs` (Conventional Commits, description ≤72 characters, lowercase start; preview host ≤63 characters). See RULES.md.
+- Storybook and visual tests live on the `tools/storybook` and `tools/visual-testing` branches, not in `develop`.
 - All committed files are served. Use `.hlxignore`.
 - Skills: `/plugin marketplace add adobe/skills`, then `aem-edge-delivery-services` (24 skills, incl. `docs-search`).
