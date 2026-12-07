@@ -9,6 +9,7 @@ import {
   STORY_SOURCES,
 } from '../../scripts/story-index.js';
 import { loadPlaceholders, placeholder } from '../../scripts/placeholders.js';
+import { openExternalLinksInNewTab } from '../../scripts/scripts.js';
 
 /**
  * Article list block: a curated grid of story cards. Authored content:
@@ -151,4 +152,5 @@ export default async function decorate(block) {
     }
     list.append(buildCard(story, config));
   });
+  openExternalLinksInNewTab(list);
 }

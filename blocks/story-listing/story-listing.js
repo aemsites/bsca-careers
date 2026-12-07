@@ -1,5 +1,5 @@
 import { readBlockConfig, toClassName } from '../../scripts/aem.js';
-import { createTag as el } from '../../scripts/scripts.js';
+import { createTag as el, openExternalLinksInNewTab } from '../../scripts/scripts.js';
 import {
   buildStoryImage,
   buildStoryTime,
@@ -240,6 +240,8 @@ export default async function decorate(block) {
     const pageItems = sorted.slice(start, start + config.pageSize);
 
     grid.replaceChildren(...pageItems.map(buildCard));
+    // cards are rebuilt on every search, sort and page change: re-apply the site link rule
+    openExternalLinksInNewTab(grid);
     block.classList.toggle('story-listing-empty', !sorted.length);
     if (!sorted.length) {
       status.textContent = stories.length ? config.labels.noResults : placeholderText(null, 'Blog.NoStories', 'No stories are available right now.');

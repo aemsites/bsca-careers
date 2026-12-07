@@ -26,7 +26,7 @@ A link to `#cookie-preferences` (or a list item with the text "Cookie preference
 - **Below 768px:** narrower 15px gutters (Blue Shield); utility links stack vertically.
 - **Below 768px:** on Ascendiun the side gutters stay 32px (theme value).
 - **Three-section footer (Stellarus):** an accent line, then a 2-column grid (the brand spans both columns) that becomes brand (2fr) + 3 link columns from 1041px, then a divider and the centered copyright.
-- **New tabs:** Links to other websites open in a new tab; links to this site stay in the same tab (see "Links and new tabs" in docs/authoring/README.md).
+- **New tabs:** Links to other websites open in a new tab; links to this site stay in the same tab (see "Links in New Tabs" in docs/authoring/README.md).
 - Text links underline on hover.
 
 Ascendiun keeps the same authored sections. Its navigation link groups use the existing `--body-font-size-m` theme token; notice paragraphs and inline links inherit `--body-font-size-s` from the footer. The block does not redefine the theme's typography, and other themes are unchanged.

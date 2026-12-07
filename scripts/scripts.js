@@ -593,21 +593,37 @@ export function resolveFragmentMedia(root, baseUrl, loading) {
   });
 }
 
+/** Authored URL markers for "open in a new tab"; the site rule decides, the marker is dropped. */
+const NEW_TAB_MARKERS = ['#_blank', '#new-tab'];
+
 /**
- * Keeps root-relative links on the current site and opens absolute web URLs in a new tab.
+ * Links to the site the visitor is on stay in the same tab; links to any other website open
+ * in a new tab. "This site" is the page's own origin (localhost, the preview or live host, and
+ * later the production domain), so absolute links to another host, such as the current
+ * careers.blueshieldca.com before go-live, count as external. In-page anchors and non-web
+ * links (mailto:, tel:) are left as they are.
  * @param {Element} root
  */
 export function openExternalLinksInNewTab(root) {
   root.querySelectorAll('a[href]').forEach((a) => {
     const href = a.getAttribute('href').trim();
-    if ((href.startsWith('/') && !href.startsWith('//')) || href.startsWith('#')) {
+    if (!href || href.startsWith('#')) return;
+    let url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch {
+      return;
+    }
+    if (!['http:', 'https:'].includes(url.protocol)) return;
+    if (NEW_TAB_MARKERS.includes(url.hash.toLowerCase())) {
+      a.setAttribute('href', href.slice(0, href.lastIndexOf('#')));
+    }
+    if (url.origin === window.location.origin) {
       a.removeAttribute('target');
       return;
     }
-    const protocol = href.match(/^([a-z][a-z\d+.-]*:)/i)?.[1].toLowerCase();
-    if (protocol && !['http:', 'https:'].includes(protocol)) return;
     a.target = '_blank';
-    a.rel = 'noopener';
+    a.relList.add('noopener');
   });
 }
 
@@ -679,18 +695,18 @@ async function loadEager(doc) {
  * @param {Element} doc The container element
  */
 async function loadLazy(doc) {
-  const headerLoaded = loadHeader(doc.querySelector('body > header'));
+  loadHeader(doc.querySelector('body > header'));
 
   const main = doc.querySelector('main');
   await loadSections(main);
+  // blocks rebuild some links while they load; the header and footer apply the rule themselves
+  decorateLinkTargets(main);
 
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
 
-  const footerLoaded = loadFooter(doc.querySelector('body > footer'));
-  await Promise.all([headerLoaded, footerLoaded]);
-  decorateLinkTargets(doc.body);
+  loadFooter(doc.querySelector('body > footer'));
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();

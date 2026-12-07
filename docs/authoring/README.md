@@ -65,7 +65,9 @@ Content source (Config Service): `content.da.live/blueshieldca/bsca-careers`. Th
 
 ## Links in New Tabs
 
-Root-relative links beginning with `/` stay in the same tab. Full web URLs open in a new tab with `rel="noopener"`, even when they point to the same brand's production domain; use a root-relative path for same-site navigation and a full URL for another site. This applies site-wide to authored links, navigation, footer links, and generated story cards. Fragment links stay in the current tab.
+One rule applies to every brand and every part of the page (text, blocks, story cards, header and footer): a link to the site the visitor is on stays in the same tab; a link to any other website opens in a new tab with `rel="noopener"`. "The site the visitor is on" is the page's own address: localhost, the preview and live hosts, and later the production domain. Until go-live, links written as `https://careers.blueshieldca.com/...` therefore point to the current careers site and open in a new tab; write same-site links as paths (`/how-to-get-hired`). In-page anchors (`#...`), `mailto:` and `tel:` links are not changed.
+
+Older content may end a link with `#_blank` or `#new-tab`. The site removes these markers and applies the same rule, so they no longer force a new tab on links to this site.
 
 ## Content Organization
 
