@@ -65,16 +65,9 @@ Content source (Config Service): `content.da.live/blueshieldca/bsca-careers`. Th
 
 ## Links in New Tabs
 
-For a normal text link outside a block, add `#_blank` to its URL in DA's **Edit link** dialog to open it in a new tab. Preview and publish the page after editing. The site removes this marker from the destination and adds `target="_blank"` and `rel="noopener"`. Unmarked links keep their existing behavior. This convention does not apply to generated story cards or links rebuilt by blocks.
+One rule applies to every brand and every part of the page (text, blocks, story cards, header and footer): a link to the site the visitor is on stays in the same tab; a link to any other website opens in a new tab with `rel="noopener"`. "The site the visitor is on" is the page's own address: localhost, the preview and live hosts, and later the production domain. Until go-live, links written as `https://careers.blueshieldca.com/...` therefore point to the current careers site and open in a new tab; write same-site links as paths (`/how-to-get-hired`). In-page anchors (`#...`), `mailto:` and `tel:` links are not changed.
 
-For the Black Employee Network article, set these link URLs:
-
-| Link text | URL in DA |
-| --- | --- |
-| culture of belonging | `/a-culture-of-belonging#_blank` |
-| job opportunities | `/how-to-get-hired#_blank` |
-
-Relative paths keep navigation on the current site, including localhost and preview hosts. Use a full URL when the destination is another website. The marker replaces the URL fragment, so it cannot be combined with a section anchor.
+To open a particular link in a new tab anyway, also a link to this site, add `#_blank` to the end of its address in DA's **Edit link** dialog (for example `/a-culture-of-belonging#_blank`), then preview and publish the page. The site removes the marker from the address and opens the link in a new tab. `#new-tab` works the same way. The marker replaces a section anchor, so it can't be combined with one.
 
 ## Content Organization
 

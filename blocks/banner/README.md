@@ -18,7 +18,7 @@ A link alone in its paragraph becomes a button even without bold or italic: a se
 | Statement | `statement` |
 | Image CTA | `image-cta` |
 
-In the `locations` variation, external links open in a new tab; links within the site stay in the same tab. Other variations keep their authored link targets.
+Links to other websites open in a new tab and links to this site stay in the same tab, in every variation (see "Links in New Tabs" in docs/authoring/README.md).
 
 For Blue Shield, a standalone `statement` in a section styled `blue` uses the Banner's own spacing, without adding the section's padding again: 30px above and 60px below the statement text. The same spacing applies without the `blue` section style. Typography and text wrapping are unchanged.
 

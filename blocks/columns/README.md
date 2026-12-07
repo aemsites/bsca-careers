@@ -12,7 +12,7 @@ With 'curve' (page header, formerly Hero (page)): each row has a text cell (H1 a
 
 At desktop widths (992px and up), Ascendiun uses the same shared media-radius tokens as Blue Shield for the `curve` variation. The lower corner facing the text is curved and mirrors with the authored cell order. Below that breakpoint, stacked photos remain square. Other Ascendiun UI corners remain square.
 
-In `alternating`, a link alone in its paragraph shows as a bold inline link (not a pill button), and on Blue Shield (`body.bsc`) links to other sites in the text cells open in a new tab. The video player opens only after the visitor accepts cookies; before that the poster links to the video on YouTube.
+In `alternating`, a link alone in its paragraph shows as a bold inline link (not a pill button), and links to other websites open in a new tab on every brand (see "Links in New Tabs" in docs/authoring/README.md). The video player opens only after the visitor accepts cookies; before that the poster links to the video on YouTube.
 
 BSC alternating video posters open a paused YouTube player (`autoplay=0`); playback starts only when the visitor presses Play inside the player. Consent, modal sizing, closing, and focus restoration are unchanged. Other brands retain their existing autoplay behavior.
 

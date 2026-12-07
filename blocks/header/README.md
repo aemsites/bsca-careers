@@ -22,7 +22,7 @@ All text, links and images come from the document; the block adds only the "Menu
 - **992–1199px:** the utility bar is still shown above the menu-button row.
 - **No utility section (Blue Shield, Ascendiun):** the header keeps its normal look (logo size, fonts, links); only the empty top bar is hidden and the header height drops to `--nav-height-no-utility` (85px from 992px, 82px below).
 - **Stellarus:** a single-row header (34px logo, pill links, glow call to action) with its own desktop breakpoint at 921px (`--nav-desktop-min-width`). It is sticky: after 24px of scrolling it shrinks from 81px to 65px with a frosted background. These styles are scoped to `body.stellarus`.
-- Off-site links in dropdowns and the call to action open in a new tab.
+- Links to other websites open in a new tab; links to this site stay in the same tab (see "Links in New Tabs" in docs/authoring/README.md).
 - The link to the current page gets `aria-current="page"`.
 - On Blue Shield and Ascendiun the header is not sticky; it scrolls with the page.
 
