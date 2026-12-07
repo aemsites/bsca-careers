@@ -600,23 +600,18 @@ export function resolveFragmentMedia(root, baseUrl, loading) {
 export function openExternalLinksInNewTab(root) {
   root.querySelectorAll('a[href]').forEach((a) => {
     const href = a.getAttribute('href').trim();
-    if (href.startsWith('/') || href.startsWith('#')) {
+    if ((href.startsWith('/') && !href.startsWith('//')) || href.startsWith('#')) {
       a.removeAttribute('target');
       return;
     }
-    const url = new URL(href, window.location.href);
-    if (!['http:', 'https:'].includes(url.protocol)) return;
+    const protocol = href.match(/^([a-z][a-z\d+.-]*:)/i)?.[1].toLowerCase();
+    if (protocol && !['http:', 'https:'].includes(protocol)) return;
     a.target = '_blank';
     a.rel = 'noopener';
   });
 }
 
 export function decorateLinkTargets(root) {
-  root.querySelectorAll('.default-content-wrapper a[href$="#_blank"]').forEach((link) => {
-    link.hash = '';
-    link.target = '_blank';
-    link.relList.add('noopener');
-  });
   openExternalLinksInNewTab(root);
 }
 
