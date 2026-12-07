@@ -20,8 +20,6 @@ import {
 import { loadPlaceholders, placeholder } from '../../scripts/placeholders.js';
 
 const SECTION_NAMES = ['brand', 'notice', 'links', 'social', 'utility', 'legal'];
-// sections whose off-site links open in a new tab (as on the source site)
-const NEW_TAB_SECTIONS = ['notice', 'social'];
 
 /**
  * Groups each "label paragraph + following list" pair into its own column.
@@ -124,15 +122,7 @@ export default async function decorate(block) {
     parts[name] = section;
   });
 
-  if (sections.length === 3) {
-    // brand footer (stellarus.com): links to other sites than the brand's own open in a new tab
-    const brandLink = parts.brand?.querySelector('a[href]');
-    const brandHost = brandLink ? new URL(brandLink.href, window.location.href).host : '';
-    Object.values(parts).forEach((part) => openExternalLinksInNewTab(part, [brandHost]));
-  } else {
-    NEW_TAB_SECTIONS.filter((name) => parts[name])
-      .forEach((name) => openExternalLinksInNewTab(parts[name]));
-  }
+  Object.values(parts).forEach(openExternalLinksInNewTab);
   if (parts.links) {
     const headingTag = document.body.classList.contains('stellarus') ? 'h3' : 'p';
     groupLinkLists(parts.links, headingTag);

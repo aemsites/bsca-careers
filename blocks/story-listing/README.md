@@ -39,7 +39,7 @@ Rows from the removed filters (`Filters`, `Roles`, `Topics`, `Filter Values`, `F
 ## Data sources
 
 - Query index: EDS sheet JSON with columns path, title, description, image, imageAlt (the metadata Image alt), date (falls back to lastModified), roles, topics, author; roles/topics comma-separated
-- External stories: EDS sheet JSON with columns title, url, image, description, date, roles, topics; links open off-site in the same tab with rel=noopener.
+- External stories: EDS sheet JSON with columns title, url, image, description, date, roles, topics; full web URLs open in a new tab.
   `image` is a path on this site (`/blog/external-images/<name>.jpg`, uploaded to that Document Authoring folder and previewed), so the card gets an optimized picture; images on other hosts are shown as plain, unoptimized images
 
 URL state: ?q=&sort=&page= (defaults omitted); back/forward restores the view. Filter parameters (?role=, ?topic=, the previous site's ?c=), e.g. from the category links above a story's title, list every story and are dropped from the URL. Data loading lives in /scripts/story-index.js (loadStories, filterStories (keyword search), sortStories) for reuse.

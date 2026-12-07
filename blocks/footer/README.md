@@ -24,7 +24,7 @@ A link to `#cookie-preferences` (or a list item with the text "Cookie preference
 - **992px and wider:** a charcoal band with four columns (logo | notice | link groups side by side | social icons), a black utility bar with right-aligned links separated by "|", and a white copyright band.
 - **Below 992px:** all columns stack; social icons sit in one row.
 - **Below 768px:** narrower 15px gutters; utility links stack vertically.
-- Links in the notice and social sections open in a new tab; text links underline on hover.
+- Root-relative links stay in the same tab; full web URLs open in a new tab throughout the footer. Text links underline on hover.
 
 Ascendiun keeps the same authored sections. Its navigation link groups use the existing `--body-font-size-m` theme token; notice paragraphs and inline links inherit `--body-font-size-s` from the footer. The block does not redefine the theme's typography, and other themes are unchanged.
 

@@ -594,16 +594,18 @@ export function resolveFragmentMedia(root, baseUrl, loading) {
 }
 
 /**
- * Opens off-site links in a new tab.
+ * Keeps root-relative links on the current site and opens absolute web URLs in a new tab.
  * @param {Element} root
- * @param {string[]} [sameSiteHosts] hosts treated as the same site (no new tab), e.g. the
- *   brand's own website on a brand footer
  */
-export function openExternalLinksInNewTab(root, sameSiteHosts = []) {
+export function openExternalLinksInNewTab(root) {
   root.querySelectorAll('a[href]').forEach((a) => {
-    const url = new URL(a.href, window.location.href);
-    const sameSite = Array.isArray(sameSiteHosts) && sameSiteHosts.includes(url.host);
-    if (url.origin === window.location.origin || sameSite) return;
+    const href = a.getAttribute('href').trim();
+    if (href.startsWith('/') || href.startsWith('#')) {
+      a.removeAttribute('target');
+      return;
+    }
+    const url = new URL(href, window.location.href);
+    if (!['http:', 'https:'].includes(url.protocol)) return;
     a.target = '_blank';
     a.rel = 'noopener';
   });
@@ -615,6 +617,7 @@ export function decorateLinkTargets(root) {
     link.target = '_blank';
     link.relList.add('noopener');
   });
+  openExternalLinksInNewTab(root);
 }
 
 /**
@@ -681,7 +684,7 @@ async function loadEager(doc) {
  * @param {Element} doc The container element
  */
 async function loadLazy(doc) {
-  loadHeader(doc.querySelector('body > header'));
+  const headerLoaded = loadHeader(doc.querySelector('body > header'));
 
   const main = doc.querySelector('main');
   await loadSections(main);
@@ -690,7 +693,9 @@ async function loadLazy(doc) {
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
 
-  loadFooter(doc.querySelector('body > footer'));
+  const footerLoaded = loadFooter(doc.querySelector('body > footer'));
+  await Promise.all([headerLoaded, footerLoaded]);
+  decorateLinkTargets(doc.body);
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();

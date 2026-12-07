@@ -64,16 +64,7 @@ Content source (Config Service): `content.da.live/blueshieldca/bsca-careers`. Th
 
 ## Links in New Tabs
 
-For a normal text link outside a block, add `#_blank` to its URL in DA's **Edit link** dialog to open it in a new tab. Preview and publish the page after editing. The site removes this marker from the destination and adds `target="_blank"` and `rel="noopener"`. Unmarked links keep their existing behavior. This convention does not apply to generated story cards or links rebuilt by blocks.
-
-For the Black Employee Network article, set these link URLs:
-
-| Link text | URL in DA |
-| --- | --- |
-| culture of belonging | `/a-culture-of-belonging#_blank` |
-| job opportunities | `/how-to-get-hired#_blank` |
-
-Relative paths keep navigation on the current site, including localhost and preview hosts. Use a full URL when the destination is another website. The marker replaces the URL fragment, so it cannot be combined with a section anchor.
+Root-relative links beginning with `/` stay in the same tab. Full web URLs open in a new tab with `rel="noopener"`, even when they point to the same brand's production domain; use a root-relative path for same-site navigation and a full URL for another site. This applies site-wide to authored links, navigation, footer links, and generated story cards. Fragment links stay in the current tab.
 
 ## Content Organization
 

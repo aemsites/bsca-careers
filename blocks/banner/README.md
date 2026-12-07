@@ -16,7 +16,7 @@ Single block table. Content: row 1: background image; row 2: heading (H2), parag
 | Statement | `statement` |
 | Image CTA | `image-cta` |
 
-In the `locations` variation, external links open in a new tab; links within the site stay in the same tab. Other variations keep their authored link targets.
+Root-relative links stay in the same tab; full web URLs open in a new tab for all variations.
 
 For Blue Shield, a standalone `statement` in a section styled `blue` uses the Banner's own spacing, without adding the section's padding again: 30px above and 60px below the statement text. The same spacing applies without the `blue` section style. Typography and text wrapping are unchanged.
 
