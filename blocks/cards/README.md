@@ -12,6 +12,8 @@ Single block table. Content: one row per card; optional image cell, then a body 
 
 Story cards are not a Cards option: use the **Article List** block.
 
+Layout: one column below 992px, three per row from 992px. Card titles (H3) use the global light heading weight (200). In `feature-links` the last link alone in its paragraph is the card's arrow CTA. In `icon-tiles` the icons keep their own proportions and are at most 40px high (`--control-size`). `video-tiles` open the YouTube player in a dialog only after cookie consent; without it the tile links to the video on YouTube.
+
 | Variation | Option class |
 | --- | --- |
 | Feature links | `feature-links` |
