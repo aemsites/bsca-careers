@@ -593,15 +593,20 @@ export function resolveFragmentMedia(root, baseUrl, loading) {
   });
 }
 
-/** Authored URL markers for "open in a new tab"; the site rule decides, the marker is dropped. */
+/**
+ * Authored URL markers that force a new tab, also for links to this site. The marker is
+ * dropped from the address and remembered on the link (data-new-tab), because the rule runs
+ * more than once on the same links.
+ */
 const NEW_TAB_MARKERS = ['#_blank', '#new-tab'];
 
 /**
  * Links to the site the visitor is on stay in the same tab; links to any other website open
  * in a new tab. "This site" is the page's own origin (localhost, the preview or live host, and
  * later the production domain), so absolute links to another host, such as the current
- * careers.blueshieldca.com before go-live, count as external. In-page anchors and non-web
- * links (mailto:, tel:) are left as they are.
+ * careers.blueshieldca.com before go-live, count as external. An authored `#_blank` (or
+ * `#new-tab`) at the end of the address forces a new tab on any link. In-page anchors and
+ * non-web links (mailto:, tel:) are left as they are.
  * @param {Element} root
  */
 export function openExternalLinksInNewTab(root) {
@@ -617,8 +622,9 @@ export function openExternalLinksInNewTab(root) {
     if (!['http:', 'https:'].includes(url.protocol)) return;
     if (NEW_TAB_MARKERS.includes(url.hash.toLowerCase())) {
       a.setAttribute('href', href.slice(0, href.lastIndexOf('#')));
+      a.dataset.newTab = 'true';
     }
-    if (url.origin === window.location.origin) {
+    if (url.origin === window.location.origin && !a.dataset.newTab) {
       a.removeAttribute('target');
       return;
     }

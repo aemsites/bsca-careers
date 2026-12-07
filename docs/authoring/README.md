@@ -67,7 +67,7 @@ Content source (Config Service): `content.da.live/blueshieldca/bsca-careers`. Th
 
 One rule applies to every brand and every part of the page (text, blocks, story cards, header and footer): a link to the site the visitor is on stays in the same tab; a link to any other website opens in a new tab with `rel="noopener"`. "The site the visitor is on" is the page's own address: localhost, the preview and live hosts, and later the production domain. Until go-live, links written as `https://careers.blueshieldca.com/...` therefore point to the current careers site and open in a new tab; write same-site links as paths (`/how-to-get-hired`). In-page anchors (`#...`), `mailto:` and `tel:` links are not changed.
 
-Older content may end a link with `#_blank` or `#new-tab`. The site removes these markers and applies the same rule, so they no longer force a new tab on links to this site.
+To open a particular link in a new tab anyway, also a link to this site, add `#_blank` to the end of its address in DA's **Edit link** dialog (for example `/a-culture-of-belonging#_blank`), then preview and publish the page. The site removes the marker from the address and opens the link in a new tab. `#new-tab` works the same way. The marker replaces a section anchor, so it can't be combined with one.
 
 ## Content Organization
 
