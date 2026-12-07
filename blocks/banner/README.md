@@ -6,7 +6,9 @@ Custom **banner** block. Purpose: Heading, copy and call to action over a backgr
 
 Model: `standalone`
 
-Single block table. Content: row 1: background image; row 2: heading (H2), paragraphs and a CTA link in its own paragraph.
+Single block table. Content: row 1: background image (optional; `statement` uses none); row 2: heading (usually H2; any level works), paragraphs and a CTA link in its own paragraph. The image and the text may also share one cell.
+
+A link alone in its paragraph becomes a button even without bold or italic: a secondary (white) button in `locations`, a primary button in the other variations. Headings use the global weights (H2/H3 light, 200); in `statement`, paragraphs and H1/H4–H6 keep `--font-weight-heading`.
 
 ## Supported variations
 

@@ -15,7 +15,7 @@ hooks can be skipped. No extra npm packages.
 | Staged `.js` / `.mjs` files pass ESLint, staged `.css` files pass Stylelint (the generated path `helix-importer-ui/` is skipped) | `pre-commit` hook; full `npm run lint` in `pre-push` and CI | none |
 | No pushes to `main` or `stage`: they change only through release pull requests (`develop` → `stage` → `main`, see below) | `pre-push` hook; GitHub ruleset (below) | `ALLOW_MAIN=1` (the ruleset still applies) |
 | Other pushed branches are `develop` or `<type>/<description>`. Types: `feature`, `fix`, `hotfix`, `release`, `chore`, `docs`, `refactor`, `tools` (tooling branches, see below). Characters `A-Z a-z 0-9 . _ -`, no spaces, no `--`. Example: `feature/story-filters` | `pre-push` hook | none |
-| The preview host `<branch>--<repo>--<owner>` fits in 63 characters (`/` in the branch becomes `-`). Checked for the GitHub repo you push to, and for `aemsites/bsca-careers` also against its nine repoless sites in `blueshieldca` (`bsca-careers`, `stellarus-careers`, `ascendiun-careers`, each with `-stage` and `-develop`); the longest, `ascendiun-careers-develop--blueshieldca`, leaves 22 characters for the branch. The message shows the maximum branch length. | `pre-push` hook | none |
+| The preview host `<branch>--<repo>--<owner>` fits in 63 characters (the branch is lowercased, and `/`, `.` and `_` become `-`). Checked for the GitHub repo you push to, and for `aemsites/bsca-careers` also against its nine repoless sites in `blueshieldca` (`bsca-careers`, `stellarus-careers`, `ascendiun-careers`, each with `-stage` and `-develop`); the longest, `ascendiun-careers-develop--blueshieldca`, leaves 22 characters for the branch. The message shows the maximum branch length. | `pre-push` hook | none |
 | `npm test` (when a `test` script exists) and `npm run lint` pass | `pre-push` hook; CI (`npm run lint`) | none |
 
 Rule settings (types, branches, generated paths, site overrides) are at the top of `tools/rules.mjs`.
@@ -76,8 +76,8 @@ node tools/rules.mjs commits origin/main..HEAD
 
 ## Escape hatches
 
-- `ALLOW_MAIN=1 git commit ...` / `ALLOW_MAIN=1 git push ...`: commit on or push to `main` (the GitHub
-  ruleset still blocks direct pushes).
+- `ALLOW_MAIN=1 git commit ...` / `ALLOW_MAIN=1 git push ...`: commit on or push to `main` or `stage`
+  (the GitHub ruleset still blocks direct pushes).
 - `ALLOW_AEM_JS=1 git commit ...`: update `scripts/aem.js` to a new aem-boilerplate version (copy it as is).
 - `git commit --no-verify` / `git push --no-verify` skip the local hooks; CI still checks lint, commit
   messages and `scripts/aem.js` on pull requests.

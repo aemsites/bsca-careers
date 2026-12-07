@@ -6,7 +6,9 @@ Custom **embed** block. Purpose: Responsive video. YouTube uses the production 1
 
 Model: `standalone`
 
-Single block table. Content: row 1: poster image (optional); row 2: link to the media (.mp4 for the video option, or a YouTube/Vimeo URL).
+Single block table. Content: row 1: poster image (optional); row 2: link to the media: a YouTube or Vimeo URL, or an .mp4 file. Any .mp4 link plays as a native video when there is no YouTube/Vimeo link (the `video` option is the usual way to author it); MP4 video needs no cookie consent.
+
+A YouTube or Vimeo link alone in a paragraph of normal page text becomes an Embed automatically (scripts.js buildVideoEmbeds); other links stay plain links.
 
 MP4 videos start playing when the user clicks anywhere on the video. Native controls remain available for pausing, seeking and volume.
 
