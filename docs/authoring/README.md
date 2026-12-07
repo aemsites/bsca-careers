@@ -34,14 +34,15 @@ Each brand site has its own `/nav`, `/footer`, `/metadata` and author library (`
 the same code, so blocks and templates are the same everywhere. A brand site's header and footer are edited in
 that site only. The old `/stellarus/` and `/ascendiun/` folders here redirect to the brand sites.
 
-Every site has a **Stage** copy for trying changes before making them on the real site. Stage is previewed only
-(never published) and has analytics off:
+Every site also has a **Dev** copy (developers) and a **Stage** copy (UAT and sign-off), each with its own
+content and analytics off. In those sites, **Preview** and **Publish** in Document Authoring open the matching
+code branch (`develop--…` on Dev, `stage--…` on Stage), set by the sites' preview and live host settings:
 
-| Site | Stage in DA | Stage preview |
-| --- | --- | --- |
-| Blue Shield | https://da.live/#/blueshieldca/bsca-careers-stage | https://main--bsca-careers-stage--blueshieldca.aem.page/ |
-| Stellarus | https://da.live/#/blueshieldca/stellarus-careers-stage | https://main--stellarus-careers-stage--blueshieldca.aem.page/careers |
-| Ascendiun | https://da.live/#/blueshieldca/ascendiun-careers-stage | https://main--ascendiun-careers-stage--blueshieldca.aem.page/careers |
+| Site | Stage in DA | Stage preview | Dev in DA | Dev preview |
+| --- | --- | --- | --- | --- |
+| Blue Shield | https://da.live/#/blueshieldca/bsca-careers-stage | https://stage--bsca-careers-stage--blueshieldca.aem.page/ | https://da.live/#/blueshieldca/bsca-careers-develop | https://develop--bsca-careers-develop--blueshieldca.aem.page/ |
+| Stellarus | https://da.live/#/blueshieldca/stellarus-careers-stage | https://stage--stellarus-careers-stage--blueshieldca.aem.page/careers | https://da.live/#/blueshieldca/stellarus-careers-develop | https://develop--stellarus-careers-develop--blueshieldca.aem.page/careers |
+| Ascendiun | https://da.live/#/blueshieldca/ascendiun-careers-stage | https://stage--ascendiun-careers-stage--blueshieldca.aem.page/careers | https://da.live/#/blueshieldca/ascendiun-careers-develop | https://develop--ascendiun-careers-develop--blueshieldca.aem.page/careers |
 
 Content source (Config Service): `content.da.live/blueshieldca/bsca-careers`. There is one language (English).
 
@@ -64,16 +65,9 @@ Content source (Config Service): `content.da.live/blueshieldca/bsca-careers`. Th
 
 ## Links in New Tabs
 
-For a normal text link outside a block, add `#_blank` to its URL in DA's **Edit link** dialog to open it in a new tab. Preview and publish the page after editing. The site removes this marker from the destination and adds `target="_blank"` and `rel="noopener"`. Unmarked links keep their existing behavior. This convention does not apply to generated story cards or links rebuilt by blocks.
+One rule applies to every brand and every part of the page (text, blocks, story cards, header and footer): a link to the site the visitor is on stays in the same tab; a link to any other website opens in a new tab with `rel="noopener"`. "The site the visitor is on" is the page's own address: localhost, the preview and live hosts, and later the production domain. Until go-live, links written as `https://careers.blueshieldca.com/...` therefore point to the current careers site and open in a new tab; write same-site links as paths (`/how-to-get-hired`). In-page anchors (`#...`), `mailto:` and `tel:` links are not changed.
 
-For the Black Employee Network article, set these link URLs:
-
-| Link text | URL in DA |
-| --- | --- |
-| culture of belonging | `/a-culture-of-belonging#_blank` |
-| job opportunities | `/how-to-get-hired#_blank` |
-
-Relative paths keep navigation on the current site, including localhost and preview hosts. Use a full URL when the destination is another website. The marker replaces the URL fragment, so it cannot be combined with a section anchor.
+To open a particular link in a new tab anyway, also a link to this site, add `#_blank` to the end of its address in DA's **Edit link** dialog (for example `/a-culture-of-belonging#_blank`), then preview and publish the page. The site removes the marker from the address and opens the link in a new tab. `#new-tab` works the same way. The marker replaces a section anchor, so it can't be combined with one.
 
 ## Content Organization
 
@@ -88,7 +82,7 @@ section break are needed. This layout does not change blog images or the other b
 | `/life-at-blue-shield/` | `our-workplace-model` |
 | `/blog/` | One document per employee story (76 today), the `external-stories` sheet, and `media/` |
 | `/stellarus/`, `/ascendiun/` | Moved to the brands' own DA sites (see Sites and brands); only QA drafts remain here |
-| `/nav`, `/footer` | The header and footer for **all** brands |
+| `/nav`, `/footer` | The Blue Shield header and footer (each brand site has its own) |
 | `/metadata`, `/redirects` | Site-wide sheets (see Configuration Sheets) |
 | `/tools/library/` | The authoring library: block examples, templates, icons and the option lists. Not part of the site |
 | `/drafts/` | Work in progress and shared fragments (`/drafts/fragments/`). Hidden from search engines |
@@ -124,6 +118,8 @@ A block is a table. The first row holds the block name, with the variation in br
   brand book asks; italic inside a Blue Shield heading is upright too. For editorial italics, use
   italic alone (Fieldwork Light Italic). Stellarus keeps its italics.
 - Always write alt text on images (right-click the image → alt text).
+- Headings look the same on every brand and screen size: H1 is 36px, and H2 and H3 use the light heading weight
+  (200; the fonts show it as their lightest weight).
 
 Story image captions are fully italic paragraphs directly after an image. A paragraph with
 non-italic text alongside an italic phrase remains body text.
@@ -142,10 +138,10 @@ non-italic text alongside an italic phrase remains body text.
 
 | Block | Purpose | Variations | How to author |
 | --- | --- | --- | --- |
-| **Cards** | Grid of repeating tiles | `icon-tiles` (icon + title + text), `feature-links` (linked feature tiles), `video-tiles` (video thumbnails that play in a pop-up) | One row per card: optional image cell, then a text cell with a heading, a short paragraph and a link in its own paragraph. For story cards use **Article List** instead |
+| **Cards** | Grid of repeating tiles | `icon-tiles` (icon + title + text), `feature-links` (linked feature tiles), `video-tiles` (video thumbnails that play in a pop-up) | One row per card: optional image cell, then a text cell with a heading, a short paragraph and a link in its own paragraph. `icon-tiles` icons are at most 40px high. For story cards use **Article List** instead |
 | **Columns** | Side-by-side content | `alternating` (image/text rows; the image goes on the side of the cell you put first), `curve` (page header of the section pages: H1 and intro beside a photo with a curved corner; formerly Hero (page)) | One row per line, one cell per column. With `alternating`: an image cell (optionally followed by a YouTube link for a video) and a text cell; **the cell order sets the side** (image first = image left), so swap the cells on every other row for a zigzag. With `curve`: a text cell (H1 and intro) and a photo cell; **the cell order sets the side**: text first = photo right, photo first = photo left, and the curved corner always faces the text |
 | **Accordion** | Expandable questions and answers (FAQ) | none | One row per item: question (plain text) in the first cell, answer (paragraphs, lists, links) in the second |
-| **Quote** | Employee quotation with a round portrait | none | Row 1: portrait (optional). Row 2: the quotation. Row 3: name and role |
+| **Quote** | Employee quotation with a round portrait | none | Row 1: portrait (optional). Row 2: the quotation. Row 3: name and role. Quote blocks next to each other in one section sit side by side from 992px |
 | **Table** | Data table, or a bordered callout box | `no-header` (no header row). A table with a **single cell** becomes a callout box | One block row per table row, one cell per column. The first row is the header unless `no-header` is set |
 | **Image** | Story image that the text wraps around | `left`, `right`; size `small` (200px), `large` (600px) or `width-<px>` (exact width, e.g. `width-300`); `no-wrap` (the text that follows starts below the image) | One cell: the picture, optionally followed by an italic caption. Place it between paragraphs; the text that follows wraps beside it, unless the block has `no-wrap` |
 | **Text** | Story text with an alignment (e.g. right-aligned sign-offs), or a pull-quote box | `right`, `center`; `box` (light-blue panel), `float-left` (a third wide, the photo and text beside it) | One cell with the paragraphs; place it between story paragraphs |
@@ -158,7 +154,7 @@ non-italic text alongside an italic phrase remains body text.
 | --- | --- | --- | --- |
 | **Article List** | Curated cards for chosen stories ("More Stories" on every story, "Growth & development stories") | Set by option rows (below) | One row per story with a single cell: a story link (`/blog/<name>`), any other site page (e.g. `/how-to-get-hired`), or an off-site story URL listed in the `external-stories` sheet. Add option rows as needed |
 | **Story Listing** | The searchable, sortable, paginated story grid on `/blog` (no Roles / Topics filters) | none | Settings only, as key / value rows (below). Search, sort, cards and paging are built automatically |
-| **Article Header** | Story header: Roles/Topics links, title, date, author line, share links and hero | none | **Not authored.** Built automatically on pages with Template `blog-article` from the page metadata, the H1 and the image or video right after it |
+| **Article Header** | Story header: Roles/Topics links, title, date, author line, share links and hero | none | **Normally not authored** (an authored Article Header table replaces the automatic one). Built automatically on pages with Template `blog-article` from the page metadata, the H1 and the image or video right after it |
 | **Share** | Share or social links (icons) with a title | none | Added automatically inside the Article Header; a Share table on the page (title row, `:icon:` + link rows, `shareShow`, `sharePosition`) replaces it, and `/fragments/share` sets the site default. See "Share buttons and author byline". Icons are drawn on preview and live, not in the editor |
 
 **Article List options** (two-cell rows; type `/` in the value cell for the allowed values):
@@ -202,12 +198,12 @@ filtered views (`/blog?role=…`, `/blog?topic=…`, such as the Roles / Topics 
 
 ### Header (`/nav`) and footer (`/footer`)
 
-One header and one footer serve **every brand**; each brand's theme recolors them (on Stellarus the logo
-shows in white). Sections are separated with `---`.
+Each brand site has its own header (`/nav`) and footer (`/footer`), styled by that brand's theme (on Stellarus
+the logo shows in white). Sections are separated with `---`.
 
 | Document | Sections, in order |
 | --- | --- |
-| `/nav` | 1. Utility links (bulleted list). 2. Brand: logo image, then the "Careers" link. 3. Main menu (bulleted list; a nested list under an item makes it a dropdown). 4. The call-to-action link |
+| `/nav` | 1. Utility links (bulleted list; optional: without it the header keeps its normal look, only the top row is gone). 2. Brand: logo image, then the "Careers" link. 3. Main menu (bulleted list; a nested list under an item makes it a dropdown; a menu item without a link opens its dropdown when clicked). 4. The call-to-action link |
 | `/footer` | 1. Logo. 2. Notice: heading and paragraphs. 3. Link groups: a bold label followed by a bulleted list, per group. 4. Social: a bulleted list of linked icons (`:facebook:`, `:linkedin:` …). 5. Utility links. 6. Copyright paragraph |
 
 The **Cookie preferences** item in the footer utility links opens the cookie preference center. Blue Shield's
@@ -248,11 +244,22 @@ end of it:
 | `centered` | Centers the section's text and headings |
 | `light-blue` | Rounded light-blue panel around the section's text (on stories: a full-width band) |
 | `blue` | Brand blue band with white text |
-| `two-up` | Offered in the slash menu but has **no visible effect** at the moment |
+| `two-up` | No visible effect (removed from the slash menu; existing uses are harmless). Adjacent Quote blocks sit side by side from 992px on their own |
 | `narrow` | A 960px reading column on wide screens (normal width below 1200px), as the resource groups on /a-culture-of-belonging |
 | `centered-mobile` | Headings centered below 992px; text and lists stay left, and everything is left-aligned on desktop (as the /why-relocate title) |
 
 Several styles can be combined with a comma: `light-blue, centered`.
+
+**Space between sections:** add a second row `spacing` with a value from the slash menu to set the gap above and
+below that section: `100` = 8px, `200` = 12px, `300` = 16px, `400` = 24px, `500` = 32px, `600` = 40px,
+`700` = 48px, `800` = 64px. It overrides the normal gap on both sides; if two neighbouring sections both set a
+value, the larger one wins. Other values are ignored. (Available on each site once its code release includes it:
+Dev and Stage today.)
+
+| Section Metadata | |
+| --- | --- |
+| style | light-blue |
+| spacing | 300 |
 
 ## Page Metadata
 
@@ -309,8 +316,8 @@ for `/**`, so test visits stay out of the production reports. The Ascendiun prod
 | Library options | `/tools/library/blocks` → `options` tab | Allowed values for the slash menu: Article List options, section styles, Template, Theme, Roles, Topics | New Role or Topic, new option value |
 | Library lists | `/tools/library/blocks` (`data` tab), `/tools/library/templates`, `/tools/library/icons` | What the Library panel shows | Adding a block example, template or icon |
 
-There is no placeholders sheet in this project. After changing a sheet, **preview** it (and publish it) for
-the change to apply.
+After changing a sheet, **preview** it (and publish it) for the change to apply. Interface text is in the
+placeholders sheet (see Placeholders: interface text).
 
 ## Publishing Workflow
 
@@ -318,6 +325,8 @@ the change to apply.
 | --- | --- | --- |
 | Preview | `main--bsca-careers--blueshieldca.aem.page` | Check changes before they go live |
 | Live | `main--bsca-careers--blueshieldca.aem.live` | The published site (the production domains point here once launched) |
+| Stage (UAT) | `stage--bsca-careers-stage--blueshieldca.aem.page` / `.aem.live` | Test and sign off changes (Stage content and code) |
+| Dev | `develop--bsca-careers-develop--blueshieldca.aem.page` / `.aem.live` | Developers only |
 
 **Workflow:** edit in Document Authoring → **Preview** → check → **Publish**. Many pages at once:
 https://da.live/apps/bulk.
@@ -344,8 +353,8 @@ after preview.
 | **Change "More Stories" on a story** | Edit the Article List rows (one story link per row) → Preview → Publish |
 | **Edit a page** | Open it → change → Preview → Publish |
 | **Delete or move a page** | Add a row to `/redirects` first → delete or move the document → preview and publish `/redirects` |
-| **Update the menu** | Edit `/nav` → Preview → Publish (applies to all brands) |
-| **Update the footer** | Edit `/footer` → Preview → Publish (applies to all brands) |
+| **Update the menu** | Edit `/nav` → Preview → Publish (applies to the whole brand site) |
+| **Update the footer** | Edit `/footer` → Preview → Publish (applies to the whole brand site) |
 | **Add a Role or Topic** | Ask an administrator to update the library `options` tab; then tag stories with it |
 | **Add an Ascendiun or Stellarus page** | Create it in that brand's DA site (see Sites and brands); its `/metadata` already sets the theme |
 

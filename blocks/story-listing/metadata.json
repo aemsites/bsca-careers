@@ -25,7 +25,7 @@
     },
     "dataSources": {
       "queryIndex": "EDS sheet JSON with columns path, title, description, image, date (falls back to lastModified), roles, topics, author; roles/topics comma-separated",
-      "externalStories": "EDS sheet JSON with columns title, url, image, description, date, roles, topics; links open off-site in the same tab with rel=noopener"
+      "externalStories": "EDS sheet JSON with columns title, url, image, description, date, roles, topics; full web URLs open in a new tab"
     },
     "urlState": "?q=&sort=&page= (defaults omitted); back/forward restores the view; ?role=, ?topic= and ?c= list every story and are dropped",
     "example": "Page Size | 9; Sort | Newest; Path | /blog/; External Stories | /blog/external-stories.json"

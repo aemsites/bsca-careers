@@ -68,7 +68,9 @@
   main > .section:has(> .quote-wrapper + .quote-wrapper) > .default-content-wrapper {
     max-width: 100%;
   }
+}
 
+@media (width >= 992px) {
   main > .section:has(> .quote-wrapper + .quote-wrapper) > div.quote-wrapper {
     flex: 0 0 calc(var(--content-max-width) / 3);
     max-width: calc(100% / 3);

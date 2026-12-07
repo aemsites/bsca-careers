@@ -45,9 +45,18 @@ let dropdownCount = 0;
  * @param {Element} item the top-level <li>
  */
 function setupDropdown(item) {
-  const trigger = item.querySelector(':scope > a, :scope > p > a');
   const panel = item.querySelector(':scope > ul');
-  if (!trigger || !panel) return;
+  if (!panel) return;
+  let trigger = item.querySelector(':scope > a');
+  if (!trigger) {
+    const labelNodes = [...item.childNodes];
+    labelNodes.splice(labelNodes.indexOf(panel));
+    if (!labelNodes.some((node) => node.textContent.trim())) return;
+    trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.append(...labelNodes);
+    item.prepend(trigger);
+  }
   item.classList.add('nav-drop');
   panel.classList.add('nav-dropdown');
   trigger.classList.add('nav-drop-trigger');
@@ -58,6 +67,9 @@ function setupDropdown(item) {
     item.classList.toggle('is-open', open);
     trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
   };
+  if (trigger.tagName === 'BUTTON') {
+    trigger.addEventListener('click', () => { if (DESKTOP_QUERY.matches) setOpen(true); });
+  }
   item.addEventListener('mouseenter', () => { if (DESKTOP_QUERY.matches) setOpen(true); });
   item.addEventListener('mouseleave', () => { if (DESKTOP_QUERY.matches) setOpen(false); });
   // Esc returns focus to the trigger; that focus must not reopen the dropdown
@@ -184,11 +196,6 @@ export default async function decorate(block) {
     parts[name] = section;
   });
 
-  // the brand's own website (the logo link, e.g. stellarus.com) counts as the same site: its links
-  // keep the tab, other sites open a new one (BSC: the logo links to this site)
-  const brandLink = parts.brand?.querySelector('a[href]');
-  const brandHost = new URL(brandLink?.href || window.location.href, window.location.href).host;
-
   // utility row
   const utility = document.createElement('div');
   utility.className = 'nav-row nav-row-utility';
@@ -232,12 +239,10 @@ export default async function decorate(block) {
     list?.querySelectorAll(':scope > li').forEach((li) => {
       li.classList.add('nav-item');
       // Document Authoring wraps list item text in a paragraph; unwrap it so items style alike
-      const para = li.querySelector(':scope > p:has(> a)');
+      const para = li.querySelector(':scope > p');
       if (para) para.replaceWith(...para.childNodes);
       setupDropdown(li);
     });
-    list?.querySelectorAll('.nav-dropdown')
-      .forEach((dropdown) => openExternalLinksInNewTab(dropdown, [brandHost]));
     menu.append(parts.sections);
   }
   if (parts.tools) {
@@ -245,7 +250,6 @@ export default async function decorate(block) {
     if (cta) {
       cta.classList.add('nav-cta');
       parts.tools.replaceChildren(cta);
-      openExternalLinksInNewTab(parts.tools, [brandHost]);
     }
     menu.append(parts.tools);
   }
@@ -262,6 +266,7 @@ export default async function decorate(block) {
   overlay.className = 'nav-overlay';
 
   nav.append(utility, main, overlay);
+  openExternalLinksInNewTab(nav);
   markCurrentPage(nav);
   nav.setAttribute('aria-expanded', 'false');
   closeDropdowns(nav);

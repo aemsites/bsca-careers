@@ -17,7 +17,9 @@ Single block table. Content: row 1: background image; row 2: heading (H1 or H2) 
 
 Page headers (H1 and intro text beside a photo with a curved corner) are the **Columns (curve)** block, formerly Hero (page).
 
-Ascendiun's hero uses the existing heading sizes and line height from `styles/themes/ascendiun/ascendiun.css`. Its CTA text uses the existing `--heading-font-size-s` scale token (18px at all widths). The block does not redefine the theme's typography or change the authored heading or links.
+The hero title takes the global heading styles for its level (font, size, weight and line height from `styles/styles.css` and the brand tokens): an H1 uses `--heading-font-size-xxl` (36px on every brand and screen size), an H2 the section-heading size (`--heading-font-size-xl`) and an H3 the card-heading size (`--heading-font-size-l`), both in the light weight `--font-weight-heading-light` (200). On a photo hero the H1 and H2 also get the display letter spacing and text transform; an H3 does not. The headline is capped at the shared `--hero-title-max-width` (450px) on every brand. The block only adds the colour on the photo, the text shadow, the letter spacing and the text transform. Ascendiun's hero line height comes from `styles/themes/ascendiun/ascendiun.css`. Its CTA text uses the existing `--heading-font-size-s` scale token (18px at all widths). The block does not redefine the theme's typography or change the authored heading or links.
+
+Buttons: a link alone in its paragraph becomes a button (plain or **bold** = primary, *italic* = secondary, ***bold + italic*** = accent). Links to other websites open in a new tab and links to this site stay in the same tab, on every brand and variation (see "Links in New Tabs" in docs/authoring/README.md).
 
 ## Hero or Banner?
 

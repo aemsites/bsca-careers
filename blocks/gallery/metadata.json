@@ -3,16 +3,16 @@
   "baseBlock": "gallery",
   "canonicalModel": "standalone",
   "visualCharacteristics": {
-    "purpose": "Edge-to-edge row of images that open full size in an accessible lightbox",
-    "layout": "Images stack on mobile and share one row from 600px; lightbox is a native modal dialog with previous/next, Escape to close and trapped focus",
+    "purpose": "Row of three display-only photos (the middle one wider), not clickable",
+    "layout": "The three photos stay in one row at every width; outer items 33.33%, the middle one 38%; a caption shows only when a cell holds one picture",
     "source": "https://careers.blueshieldca.com/",
     "sections": [
       "Gallery with feature tiles"
     ]
   },
   "contentPattern": {
-    "structure": "one row per image; the cell holds the image, optionally a link to the full-size file (wrapping the image or as a separate link) and an optional caption paragraph",
-    "example": "3 office images opening in a lightbox"
+    "structure": "one row (or cell) per image; the cell holds the picture and an optional caption paragraph (caption paragraphs containing a link are dropped)",
+    "example": "3 office photos in a row"
   },
   "options": [],
   "memberVariantIds": [

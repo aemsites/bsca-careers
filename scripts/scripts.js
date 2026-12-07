@@ -413,6 +413,24 @@ function decorateSectionMetadata(main) {
   });
 }
 
+/** Section Metadata `spacing` values, matched by the `--section-gap-*` sizes in brand.css. */
+const SECTION_SPACING = ['100', '200', '300', '400', '500', '600', '700', '800'];
+
+/**
+ * Marks sections with a valid Section Metadata `spacing` value (`data-spacing`, set by the
+ * server or decorateSectionMetadata) with the `section-spacing` class; styles.css sets the
+ * gap. Other values are ignored, so the section keeps its normal gap.
+ * @param {Element} main The main element
+ */
+function decorateSectionSpacing(main) {
+  main.querySelectorAll(':scope > div.section[data-spacing]').forEach((section) => {
+    const value = String(section.dataset.spacing).trim();
+    if (!SECTION_SPACING.includes(value)) return;
+    section.dataset.spacing = value;
+    section.classList.add('section-spacing');
+  });
+}
+
 /**
  * Splits a media + text block (Hero, Banner): the picture and the content cell (the first cell
  * with text: heading, copy or CTA). Without a picture the block gets `no-image`.
@@ -576,27 +594,47 @@ export function resolveFragmentMedia(root, baseUrl, loading) {
 }
 
 /**
- * Opens off-site links in a new tab.
- * @param {Element} root
- * @param {string[]} [sameSiteHosts] hosts treated as the same site (no new tab), e.g. the
- *   brand's own website on a brand footer
+ * Authored URL markers that force a new tab, also for links to this site. The marker is
+ * dropped from the address and remembered on the link (data-new-tab), because the rule runs
+ * more than once on the same links.
  */
-export function openExternalLinksInNewTab(root, sameSiteHosts = []) {
+const NEW_TAB_MARKERS = ['#_blank', '#new-tab'];
+
+/**
+ * Links to the site the visitor is on stay in the same tab; links to any other website open
+ * in a new tab. "This site" is the page's own origin (localhost, the preview or live host, and
+ * later the production domain), so absolute links to another host, such as the current
+ * careers.blueshieldca.com before go-live, count as external. An authored `#_blank` (or
+ * `#new-tab`) at the end of the address forces a new tab on any link. In-page anchors and
+ * non-web links (mailto:, tel:) are left as they are.
+ * @param {Element} root
+ */
+export function openExternalLinksInNewTab(root) {
   root.querySelectorAll('a[href]').forEach((a) => {
-    const url = new URL(a.href, window.location.href);
-    const sameSite = Array.isArray(sameSiteHosts) && sameSiteHosts.includes(url.host);
-    if (url.origin === window.location.origin || sameSite) return;
+    const href = a.getAttribute('href').trim();
+    if (!href || href.startsWith('#')) return;
+    let url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch {
+      return;
+    }
+    if (!['http:', 'https:'].includes(url.protocol)) return;
+    if (NEW_TAB_MARKERS.includes(url.hash.toLowerCase())) {
+      a.setAttribute('href', href.slice(0, href.lastIndexOf('#')));
+      a.dataset.newTab = 'true';
+    }
+    if (url.origin === window.location.origin && !a.dataset.newTab) {
+      a.removeAttribute('target');
+      return;
+    }
     a.target = '_blank';
-    a.rel = 'noopener';
+    a.relList.add('noopener');
   });
 }
 
 export function decorateLinkTargets(root) {
-  root.querySelectorAll('.default-content-wrapper a[href$="#_blank"]').forEach((link) => {
-    link.hash = '';
-    link.target = '_blank';
-    link.relList.add('noopener');
-  });
+  openExternalLinksInNewTab(root);
 }
 
 /**
@@ -609,6 +647,7 @@ export function decorateMain(main) {
   buildAutoBlocks(main);
   decorateSections(main);
   decorateSectionMetadata(main);
+  decorateSectionSpacing(main);
   if (toClassName(getPageMetadata('template')) === 'blog-article') {
     main.querySelectorAll('.default-content-wrapper p:has(> picture) + p').forEach((p) => {
       const emphasis = p.firstElementChild;
@@ -666,6 +705,8 @@ async function loadLazy(doc) {
 
   const main = doc.querySelector('main');
   await loadSections(main);
+  // blocks rebuild some links while they load; the header and footer apply the rule themselves
+  decorateLinkTargets(main);
 
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;

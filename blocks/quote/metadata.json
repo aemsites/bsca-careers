@@ -4,7 +4,7 @@
   "canonicalModel": "standalone",
   "visualCharacteristics": {
     "purpose": "Employee quotation with a circular portrait and attribution",
-    "layout": "Centered column: portrait, quotation, attribution pinned to the bottom so side-by-side quotes align; two or more adjacent Quote blocks in one section sit side by side from 900px",
+    "layout": "Centered column: portrait, quotation, attribution pinned to the bottom so side-by-side quotes align; two or more adjacent Quote blocks in one section sit side by side from 992px",
     "source": "https://careers.blueshieldca.com/",
     "sections": [
       "Why work with us"
