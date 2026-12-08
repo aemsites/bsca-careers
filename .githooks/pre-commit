@@ -1,5 +1,5 @@
 #!/bin/sh
-# No commits on main or stage, no changes to the vendored scripts/aem.js, block READMEs, lint of the staged
+# No commits on main or stage, no changes to the vendored careers/scripts/aem.js, block READMEs, lint of the staged
 # js/mjs/css files. See RULES.md.
 . "$(dirname "$0")/_common.sh"
 

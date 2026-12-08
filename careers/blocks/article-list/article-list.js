@@ -10,6 +10,7 @@ import {
 } from '../../scripts/story-index.js';
 import { loadPlaceholders, placeholder } from '../../scripts/placeholders.js';
 import { openExternalLinksInNewTab } from '../../scripts/scripts.js';
+import { contentPath } from '../../scripts/content-root.js';
 
 /**
  * Article list block: a curated grid of story cards. Authored content:
@@ -29,7 +30,7 @@ import { openExternalLinksInNewTab } from '../../scripts/scripts.js';
  * /blog/external-stories.json. Unresolved links are skipped with a console warning.
  */
 
-const INDEX_URL = [STORY_SOURCES.index, '/sitemap.json'];
+const INDEX_URL = [STORY_SOURCES.index, contentPath('/sitemap.json')];
 const EXTERNAL_URL = STORY_SOURCES.external;
 const COLUMNS = ['2', '3', '4'];
 const GROUNDS = ['light', 'tinted', 'dark'];

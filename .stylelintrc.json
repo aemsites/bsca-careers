@@ -5,8 +5,8 @@
   "overrides": [
     {
       "files": [
-        "blocks/**/*.css",
-        "styles/*.css"
+        "careers/blocks/**/*.css",
+        "careers/styles/*.css"
       ],
       "rules": {
         "color-no-hex": true,
@@ -81,15 +81,15 @@
               "/^(calc|min|max|clamp)\\((?!.*(?<![\\d.])(?!100(vw|vh|dvh|svh|%)(?![\\d.])|50%)\\d*\\.?\\d+(px|rem|em|vw|vh|%|ch|dvh|svh))[^]*\\)$/",
               "/^var\\(--[\\w-]+\\),$/"
             ],
-            "message": "Use a design token (var(--\u2026)) from styles/brand.css for \"${property}\", not \"${value}\"; add a token there if none fits"
+            "message": "Use a design token (var(--\u2026)) from careers/styles/brand.css for \"${property}\", not \"${value}\"; add a token there if none fits"
           }
         ]
       }
     },
     {
       "files": [
-        "styles/brand.css",
-        "styles/themes/**/*.css"
+        "careers/styles/brand.css",
+        "careers/styles/themes/**/*.css"
       ],
       "rules": {
         "color-no-hex": null,
@@ -101,8 +101,8 @@
     },
     {
       "files": [
-        "styles/fonts.css",
-        "styles/themes/*/fonts.css"
+        "careers/styles/fonts.css",
+        "careers/styles/themes/*/fonts.css"
       ],
       "rules": {
         "declaration-property-value-allowed-list": null,
@@ -111,8 +111,8 @@
     },
     {
       "files": [
-        "styles/onetrust.css",
-        "styles/onetrust-rem.css"
+        "careers/styles/onetrust.css",
+        "careers/styles/onetrust-rem.css"
       ],
       "rules": {
         "scale-unlimited/declaration-strict-value": null

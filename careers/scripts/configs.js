@@ -9,7 +9,9 @@
  * `launch-url-staging`.
  */
 
-const CONFIG_PATH = '/configs.json';
+import { contentPath } from './content-root.js';
+
+const CONFIG_PATH = contentPath('/configs.json');
 
 let configsPromise;
 
