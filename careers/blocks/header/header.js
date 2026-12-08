@@ -17,6 +17,7 @@ import {
   openExternalLinksInNewTab,
   resolveFragmentMedia,
 } from '../../scripts/scripts.js';
+import { contentRoot } from '../../scripts/content-root.js';
 import { loadPlaceholders, placeholder } from '../../scripts/placeholders.js';
 
 // desktop navigation breakpoint: theme token --nav-desktop-min-width (default 1200px)
@@ -207,7 +208,7 @@ export default async function decorate(block) {
     const loosePicture = [...parts.brand.querySelectorAll('picture, span.icon')].find((pic) => !pic.closest('a'));
     if (loosePicture) {
       const home = document.createElement('a');
-      home.href = parts.brand.querySelector('a[href]')?.getAttribute('href') || '/';
+      home.href = parts.brand.querySelector('a[href]')?.getAttribute('href') || contentRoot() || '/';
       const alt = loosePicture.querySelector('img')?.alt;
       if (alt) home.setAttribute('aria-label', alt);
       loosePicture.replaceWith(home);

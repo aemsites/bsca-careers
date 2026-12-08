@@ -27,7 +27,7 @@ export const BRANCH_TYPES = ['feature', 'fix', 'hotfix', 'release', 'chore', 'do
 // direct pushes are blocked unless ALLOW_MAIN=1
 const PROTECTED_BRANCHES = ['main', 'stage'];
 const DIRECT_BRANCHES = ['develop']; // may be pushed without a <type>/ prefix
-const VENDORED = ['scripts/aem.js']; // blocked unless ALLOW_AEM_JS=1
+const VENDORED = ['careers/scripts/aem.js']; // blocked unless ALLOW_AEM_JS=1
 export const GENERATED_PATHS = ['helix-importer-ui/']; // not linted
 const MAX_DESCRIPTION = 72;
 const MAX_HOST_LABEL = 63; // DNS label limit for <branch>--<repo>--<owner>.aem.page
@@ -217,16 +217,16 @@ function preCommit() {
     ]);
   }
 
-  // block README: a changed block (added or modified files) must have blocks/<name>/README.md
+  // block README: a changed block (added or modified files) needs careers/blocks/<name>/README.md
   const blocks = new Set(staged('AM')
-    .map((f) => f.match(/^blocks\/([^/]+)\/[^/]+\.(js|css|html)$/))
+    .map((f) => f.match(/^careers\/blocks\/([^/]+)\/[^/]+\.(js|css|html)$/))
     .filter(Boolean)
     .map((m) => m[1]));
-  const missing = [...blocks].filter((name) => !inIndex(`blocks/${name}/README.md`));
+  const missing = [...blocks].filter((name) => !inIndex(`careers/blocks/${name}/README.md`));
   if (missing.length) {
     return fail([
       'Commit blocked: every block needs a README.md (purpose, authoring, variations). Missing:',
-      ...missing.map((name) => `  blocks/${name}/README.md`),
+      ...missing.map((name) => `  careers/blocks/${name}/README.md`),
     ]);
   }
 

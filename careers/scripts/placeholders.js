@@ -11,7 +11,9 @@
  *   applyPlaceholder('Video.Play', 'Play video', {}, (text) => { button.ariaLabel = text; });
  */
 
-export const PLACEHOLDERS_PATH = '/placeholders/global.json';
+import { contentPath } from './content-root.js';
+
+export const PLACEHOLDERS_PATH = contentPath('/placeholders/global.json');
 
 let placeholdersPromise;
 let placeholdersMap;
