@@ -13,7 +13,7 @@
     window.errorCode = '404';
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href="/favicons/bsc.png">
+  <link rel="icon" type="image/png" href="/careers/favicons/bsc.png">
   <meta property="og:title" content="Page not found">
   <!--
     A 404 has no page metadata, so the site's /metadata row for /** (theme, analytics, consent, nav,
@@ -21,8 +21,11 @@
     When the site has an authored /fragments/errors/404, it replaces the default content below.
   -->
   <script nonce="aem" type="module">
+    // under www.<brand>.com/careers only /careers/* reaches this site: look for the sheet there first
+    const root = window.location.pathname.startsWith('/careers/') ? '/careers' : '';
     try {
-      const resp = await fetch('/metadata.json');
+      let resp = root ? await fetch(`${root}/metadata.json`) : null;
+      if (!resp?.ok) resp = await fetch('/metadata.json');
       if (resp.ok) {
         const { data = [] } = await resp.json();
         const site = data.find((row) => row.URL === '/**') || {};
@@ -38,22 +41,25 @@
       // no metadata: the page code falls back to the site name in the host
     }
     try {
-      const resp = await fetch('/fragments/errors/404.plain.html');
+      const contentRoot = document.head.querySelector('meta[name="content-root"]')?.content.replace(/\/+$/, '') ?? root;
+      const resp = await fetch(`${contentRoot}/fragments/errors/404.plain.html`);
       if (resp.ok) {
         document.querySelector('main.error').innerHTML = '<div><div class="fragment"><div><div>'
-          + '<a href="/fragments/errors/404">/fragments/errors/404</a></div></div></div></div>';
+          + `<a href="${contentRoot}/fragments/errors/404">${contentRoot}/fragments/errors/404</a></div></div></div></div>`;
       }
     } catch (e) {
       // no authored 404: keep the default content
     }
-    await import('/scripts/scripts.js');
+    await import('/careers/scripts/scripts.js');
     // the default 404 texts from the placeholders sheet (an authored /fragments/errors/404 replaces them)
-    const { loadPlaceholders, placeholder } = await import('/scripts/placeholders.js');
+    const { loadPlaceholders, placeholder } = await import('/careers/scripts/placeholders.js');
     const ph = await loadPlaceholders();
     const message = document.querySelector('main.error .error-message');
     if (message) message.textContent = placeholder(ph, 'Error.NotFound', message.textContent);
     const home = document.querySelector('main.error .error-button-home');
     if (home) home.textContent = placeholder(ph, 'Error.GoHome', home.textContent);
+    const homeRoot = document.head.querySelector('meta[name="content-root"]')?.content.replace(/\/+$/, '') ?? root;
+    if (home && homeRoot) home.href = homeRoot;
   </script>
   <script nonce="aem" type="module">
     window.addEventListener('load', () => {
@@ -65,7 +71,7 @@
           backBtn.href = pathname;
           backBtn.textContent = 'Go back';
           backBtn.title = 'Go back';
-          import('/scripts/placeholders.js').then(({ loadPlaceholders, placeholder }) => loadPlaceholders().then((ph) => {
+          import('/careers/scripts/placeholders.js').then(({ loadPlaceholders, placeholder }) => loadPlaceholders().then((ph) => {
             backBtn.textContent = placeholder(ph, 'Error.GoBack', 'Go back');
             backBtn.title = backBtn.textContent;
           }));
@@ -76,10 +82,10 @@
     });
   </script>
   <script nonce="aem" type="module">
-    import { sampleRUM } from '/scripts/aem.js';
+    import { sampleRUM } from '/careers/scripts/aem.js';
     sampleRUM('404', { source: document.referrer });
   </script>
-  <link rel="stylesheet" href="/styles/styles.css">
+  <link rel="stylesheet" href="/careers/styles/styles.css">
   <style>
     main.error {
       min-height: calc(100vh - var(--nav-height));
@@ -112,7 +118,7 @@
       text-transform: none;
     }
   </style>
-  <link rel="stylesheet" href="/styles/lazy-styles.css">
+  <link rel="stylesheet" href="/careers/styles/lazy-styles.css">
 </head>
 
 <body>

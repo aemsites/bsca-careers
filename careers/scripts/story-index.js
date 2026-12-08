@@ -7,21 +7,22 @@
  * Every loader resolves (never rejects): a missing or broken source yields [].
  */
 import { createOptimizedPicture } from './aem.js';
+import { contentPath } from './content-root.js';
 
 const MAX_PAGES = 50;
 
 /** Default story sources: the blog index, the external-stories sheet and the listing paths. */
 export const STORY_SOURCES = {
-  index: '/blog/query-index.json',
-  external: '/blog/external-stories.json',
-  pathPrefix: '/blog/',
-  exclude: ['/blog', '/blog/authors', '/blog/search'],
+  index: contentPath('/blog/query-index.json'),
+  external: contentPath('/blog/external-stories.json'),
+  pathPrefix: contentPath('/blog/'),
+  exclude: ['/blog', '/blog/authors', '/blog/search'].map(contentPath),
 };
 
 /** The story listing page, and the URL parameter per story field used by the category links
  * above a story's title (the listing no longer filters by them: it lists every story). */
 export const STORY_LISTING = {
-  path: '/blog',
+  path: contentPath('/blog'),
   params: { roles: 'role', topics: 'topic' },
 };
 const sheetCache = new Map();

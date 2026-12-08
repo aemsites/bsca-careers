@@ -3,14 +3,16 @@
 Edge Delivery Services. Read a block first. Omissions are in the repo or known.
 
 ## Avoid
-- `scripts/aem.js` is vendored. Never edit.
+- `careers/scripts/aem.js` is vendored. Never edit.
 - Markup comes from the backend. `curl localhost:3000/x.plain.html` first.
 - `buildAutoBlocks` rewrites content before your block runs.
 - Authors omit and add cells. Decorate defensively.
 - No build step; devDependencies only.
 - Scope CSS to `.blockname`; `-wrapper`/`-container` are section classes.
-- Check `styles/brand.css` and `styles/themes/<brand>/<brand>.css` for an existing design token before adding CSS lengths; add a semantic token there when a new design value is needed.
-- `fragment/fragment.js` is the only cross-block import. Otherwise use `/scripts/`.
+- Check `careers/styles/brand.css` and `careers/styles/themes/<brand>/<brand>.css` for an existing design token before adding CSS lengths; add a semantic token there when a new design value is needed.
+- `fragment/fragment.js` is the only cross-block import. Otherwise use `careers/scripts/`.
+
+- Code lives under `careers/` (`careers/scripts`, `careers/styles`, `careers/blocks`, …) because the sites are served at `www.<brand>.com/careers` behind Akamai; `head.html` and `404.html` stay at the root. Shared content paths (nav, footer, fragments, sheets, story index) go through `careers/scripts/content-root.js` (`content-root` in the bulk metadata sheet; empty = site root).
 
 ## Outdated
 - `fstab.yaml`, `helix-query.yaml`, `paths.json` are retired. Config lives at tools.aem.live.

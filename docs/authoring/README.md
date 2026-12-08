@@ -507,7 +507,7 @@ code (keep them). Keys are not case-sensitive. A value authored in a block (e.g.
 | Authoring on AEM Edge Delivery Services | https://www.aem.live/docs/authoring |
 | Redirects | https://www.aem.live/docs/redirects |
 | Bulk metadata | https://www.aem.live/docs/bulk-metadata |
-| Block details for developers | `blocks/<block>/README.md` in the code repository |
+| Block details for developers | `careers/blocks/<block>/README.md` in the code repository |
 
 ## Support Contacts
 
