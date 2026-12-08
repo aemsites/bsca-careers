@@ -16,6 +16,7 @@ import {
   toClassName,
 } from './aem.js';
 import { applyPlaceholder } from './placeholders.js';
+import { contentPath, contentRoot, isInContentRoot } from './content-root.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -110,6 +111,10 @@ function getTheme() {
   const siteTheme = Object.keys(THEMES).find((name) => name !== DEFAULT_THEME
     && (siteName === name || siteName.startsWith(`${name}-`)));
   if (siteTheme) return siteTheme;
+  // the public brand domain (www.ascendiun.com/careers, www.stellarus.com/careers)
+  const domainTheme = Object.keys(THEMES).find((name) => name !== DEFAULT_THEME
+    && window.location.hostname.split('.').includes(name));
+  if (domainTheme) return domainTheme;
   const folder = window.location.pathname.split('/').map(toClassName)
     .find((segment) => segment !== DEFAULT_THEME && THEMES[segment]);
   return folder || DEFAULT_THEME;
@@ -191,7 +196,7 @@ const ARTICLE_HEADER_FIELDS = [
  * @param {Element} main The container element
  */
 /** The page holding the site's default Share table (see scripts/share-table.js). */
-export const SHARE_FRAGMENT_PATH = '/fragments/share';
+export const SHARE_FRAGMENT_PATH = contentPath('/fragments/share');
 let shareFragment;
 
 /**
@@ -567,10 +572,16 @@ export function decorateLoneLinkButtons(container, style = 'primary') {
  */
 export async function fetchLayoutFragment(metaName, fallbackPath) {
   const metaPath = getPageMetadata(metaName);
-  const path = metaPath ? new URL(metaPath, window.location.href).pathname : fallbackPath;
-  const resp = await fetch(`${path.replace(/(\.plain)?\.html$/, '')}.plain.html`);
-  if (!resp.ok) return null;
-  return { html: await resp.text(), url: resp.url };
+  const fetchPlain = async (path) => {
+    const resp = await fetch(`${path.replace(/(\.plain)?\.html$/, '')}.plain.html`);
+    return resp.ok ? { html: await resp.text(), url: resp.url } : null;
+  };
+  if (metaPath) return fetchPlain(new URL(metaPath, window.location.href).pathname);
+  // the default document under the content root (e.g. /careers/nav); pages without metadata
+  // (an address outside the moved folder) fall back to the other location
+  const found = await fetchPlain(contentPath(fallbackPath));
+  if (found) return found;
+  return fetchPlain(contentRoot() ? fallbackPath : `/careers${fallbackPath}`);
 }
 
 /**
@@ -603,7 +614,9 @@ const NEW_TAB_MARKERS = ['#_blank', '#new-tab'];
 /**
  * Links to the site the visitor is on stay in the same tab; links to any other website open
  * in a new tab. "This site" is the page's own origin (localhost, the preview or live host, and
- * later the production domain), so absolute links to another host, such as the current
+ * later the production domain) and, once the site has a content root (scripts/content-root.js),
+ * only the paths under it: on www.blueshieldca.com/careers, the rest of www.blueshieldca.com is
+ * the main website and opens in a new tab. Absolute links to another host, such as the current
  * careers.blueshieldca.com before go-live, count as external. An authored `#_blank` (or
  * `#new-tab`) at the end of the address forces a new tab on any link. In-page anchors and
  * non-web links (mailto:, tel:) are left as they are.
@@ -624,7 +637,8 @@ export function openExternalLinksInNewTab(root) {
       a.setAttribute('href', href.slice(0, href.lastIndexOf('#')));
       a.dataset.newTab = 'true';
     }
-    if (url.origin === window.location.origin && !a.dataset.newTab) {
+    const sameSite = url.origin === window.location.origin && isInContentRoot(url.pathname);
+    if (sameSite && !a.dataset.newTab) {
       a.removeAttribute('target');
       return;
     }
