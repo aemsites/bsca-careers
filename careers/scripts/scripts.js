@@ -605,6 +605,32 @@ export function resolveFragmentMedia(root, baseUrl, loading) {
 }
 
 /**
+ * The content root's home page (`/careers`, no trailing slash) resolves the pipeline's relative
+ * media (`./media_…`) against the site root, where the CDN does not route them. Resolves them
+ * against the content root instead, like every page below it.
+ * @param {Element} main
+ */
+export function resolveContentRootMedia(main) {
+  const root = contentRoot();
+  if (!root || window.location.pathname !== root) return;
+  const base = `${window.location.origin}${root}/`;
+  const resolve = (url) => (url.startsWith('./') ? new URL(url, base).href : url);
+  main.querySelectorAll('img[src]').forEach((img) => {
+    const src = img.getAttribute('src');
+    const resolved = resolve(src);
+    if (resolved !== src) img.src = resolved;
+  });
+  main.querySelectorAll('source[srcset]').forEach((source) => {
+    const srcset = source.getAttribute('srcset');
+    const resolved = srcset.split(',').map((candidate) => {
+      const [url, ...descriptors] = candidate.trim().split(/\s+/);
+      return [resolve(url), ...descriptors].join(' ');
+    }).join(', ');
+    if (resolved !== srcset) source.srcset = resolved;
+  });
+}
+
+/**
  * Authored URL markers that force a new tab, also for links to this site. The marker is
  * dropped from the address and remembered on the link (data-new-tab), because the rule runs
  * more than once on the same links.
@@ -656,6 +682,7 @@ export function decorateLinkTargets(root) {
  * @param {Element} main The main element
  */
 export function decorateMain(main) {
+  resolveContentRootMedia(main);
   decorateIcons(main);
   decorateLineIcons(main);
   buildAutoBlocks(main);
