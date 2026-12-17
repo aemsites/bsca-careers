@@ -91,58 +91,65 @@ curl -s -X POST -H "x-auth-token: $AUTH_TOKEN" -H "Content-Type: application/jso
 
 ## 3. Query index (sitemap and blog indexes)
 
-The careers blocks read two indexes: `/sitemap.json` (every public page; used by the More
-Stories cards) and `/blog/query-index.json` (the stories; used by the Blog listing and More
-Stories). Their definition is the file `default-query.yaml` in the repository root (identical
-to the index configuration of the working site). Upload it as the site's query configuration:
+The index and sitemap settings live **only in the site configuration** (Config Service), set per
+site. There is no copy in this repository: read the current values from an existing site and copy
+them, never from older notes.
+
+Each site has two settings:
+
+| Setting | What it holds (values since the move under `/careers`, 8 December 2026) |
+| --- | --- |
+| `content/query.yaml` | The `sitemap` index (target `/careers/sitemap.json`; includes `/careers` and `/careers/**`; excludes `/careers/fragments/**`, `/tools/**`, `/careers/nav`, `/careers/footer`, `/careers/placeholders/**`) and, on the Blue Shield sites only, the `blog` index (target `/careers/blog/query-index.json`; includes `/careers/blog/*`), each with the page fields the blocks read |
+| `content/sitemap.yaml` | The `default` sitemap: source `/careers/sitemap.json`, destination `/careers/sitemap.xml`, and the site's own `origin` |
+
+The careers blocks read `/careers/sitemap.json` (every public page; More Stories cards) and
+`/careers/blog/query-index.json` (the stories; the Blog listing and More Stories).
+
+To set up a new site, copy both settings from an existing site of the same brand (Blue Shield
+sites have the `blog` index, the brand sites don't), and change `origin` in `sitemap.yaml` to the
+new site's own host:
 
 ```sh
-curl -s -o default-query.yaml \
-  https://raw.githubusercontent.com/aemsites/bsca-careers/develop/default-query.yaml
-curl -s -X POST -H "x-auth-token: $AUTH_TOKEN" -H "Content-Type: text/yaml" \
-  --data-binary @default-query.yaml \
-  https://admin.hlx.page/config/blueshieldca/sites/bsca-careers/content/query.yaml
+SRC=bsca-careers-stage   # an existing site to copy from
+DST=bsca-careers         # the site to set up
+for f in query sitemap; do
+  curl -s -H "x-auth-token: $AUTH_TOKEN" \
+    "https://admin.hlx.page/config/blueshieldca/sites/$SRC/content/$f.yaml" -o "$f.yaml"
+done
+# edit sitemap.yaml: origin: https://main--$DST--blueshieldca.aem.live
+for f in query sitemap; do
+  curl -s -X POST -H "x-auth-token: $AUTH_TOKEN" -H "Content-Type: text/yaml" \
+    --data-binary "@$f.yaml" \
+    "https://admin.hlx.page/config/blueshieldca/sites/$DST/content/$f.yaml"
+done
 ```
 
 The indexes fill when pages are **published**; previewing alone does not add them.
 
-Then upload the sitemap setting, `default-sitemap.yaml` in the repository root (set `origin` to the
-site's own host first):
-
-```sh
-curl -s -o default-sitemap.yaml \
-  https://raw.githubusercontent.com/aemsites/bsca-careers/develop/default-sitemap.yaml
-curl -s -X POST -H "x-auth-token: $AUTH_TOKEN" -H "Content-Type: text/yaml" \
-  --data-binary @default-sitemap.yaml \
-  https://admin.hlx.page/config/blueshieldca/sites/bsca-careers/content/sitemap.yaml
-```
-
-Without it, Edge Delivery adds its automatic sitemap, which writes **every** published document
-(`/nav`, `/footer`, `/fragments/...`) into `/sitemap.json`, ignores the excludes above and leaves
-those rows without title, description and image. With it, `sitemap.xml` is built from the
+Without the sitemap setting, Edge Delivery adds its automatic sitemap, which writes **every**
+published document (nav, footer, fragments) into the sitemap index, ignores the excludes above and
+leaves those rows without title, description and image. With it, `sitemap.xml` is built from the
 `sitemap` index, so the excludes and `robots: noindex` apply.
 
-If excluded paths are already in `/sitemap.json` (e.g. the setting was added late), remove them
+If excluded paths are already in `/careers/sitemap.json` (e.g. the setting was added late), remove them
 from the index (the pages stay published), re-index the published pages and rebuild the sitemap:
 
 ```sh
-# per excluded path, e.g. /nav
+# per excluded path, e.g. /careers/nav
 curl -s -X DELETE -H "x-auth-token: $AUTH_TOKEN" \
-  https://admin.hlx.page/index/blueshieldca/bsca-careers/main/nav
-# per published page, e.g. /blog
+  https://admin.hlx.page/index/blueshieldca/bsca-careers/main/careers/nav
+# per published page, e.g. /careers/blog
 curl -s -X POST -H "x-auth-token: $AUTH_TOKEN" \
-  https://admin.hlx.page/index/blueshieldca/bsca-careers/main/blog
+  https://admin.hlx.page/index/blueshieldca/bsca-careers/main/careers/blog
 curl -s -X POST -H "x-auth-token: $AUTH_TOKEN" \
-  https://admin.hlx.page/sitemap/blueshieldca/bsca-careers/main/sitemap.xml
+  https://admin.hlx.page/sitemap/blueshieldca/bsca-careers/main/careers/sitemap.xml
 ```
 
 Done for `bsca-careers` and `bsca-careers-stage` on 20 November 2026.
 
-**Brand sites** (`stellarus-careers`, `ascendiun-careers` and their `-stage` sites; set up on 20 November 2026):
-they have no blog, so their `query.yaml` is `default-query.yaml` **without the `blog` index** (only `sitemap` →
-`/sitemap.json`, same excludes and fields). Their `sitemap.yaml` is `default-sitemap.yaml` with the site's own
-`origin` (e.g. `https://main--stellarus-careers--blueshieldca.aem.live`). Upload both the same way, with the brand
-site's name in the URL. Their index fills as pages are published (only `/careers` today on Stellarus).
+**Brand sites** (`stellarus-careers`, `ascendiun-careers` and their `-develop` and `-stage` sites):
+they have no blog, so their `query.yaml` has only the `sitemap` index (same excludes and fields).
+Copy them from an existing brand site as above. Their index fills as pages are published.
 
 ## 4. Access
 
@@ -182,8 +189,8 @@ The project team that runs the migration needs `author` (preview) and, for go-li
 | `https://develop--bsca-careers--blueshieldca.aem.page/head.html` | 200 (code from GitHub) |
 | `https://develop--bsca-careers--blueshieldca.aem.page/` after previewing `/index` | The careers home page with header, footer and the Blue Shield theme |
 | `https://admin.hlx.page/config/blueshieldca/sites/bsca-careers/content/query.yaml` | The two indexes `sitemap` and `blog` |
-| `https://admin.hlx.page/config/blueshieldca/sites/bsca-careers/content/sitemap.yaml` | The `default` sitemap from `/sitemap.json`, with the site's `origin` |
-| `https://main--bsca-careers--blueshieldca.aem.live/sitemap.xml` (after publishing) | Only public pages: no `/nav`, `/footer`, `/fragments/...`, `/drafts/...`, `/tools/...`; no `https://undefined/` |
+| `https://admin.hlx.page/config/blueshieldca/sites/bsca-careers/content/sitemap.yaml` | The `default` sitemap from `/careers/sitemap.json` to `/careers/sitemap.xml`, with the site's `origin` |
+| `https://main--bsca-careers--blueshieldca.aem.live/careers/sitemap.xml` (after publishing) | Only public pages: no `/careers/nav`, `/careers/footer`, `/careers/fragments/...`, `/tools/...`; no `https://undefined/` |
 
 Then the project team previews (and later publishes) the pages on the new site.
 
@@ -192,8 +199,8 @@ Then the project team previews (and later publishes) the pages on the new site.
 - **Production domain:** the CDN for careers.blueshieldca.com points to
   `main--bsca-careers--blueshieldca.aem.live`, and the site's CDN settings
   (`cdn.prod.host: careers.blueshieldca.com`, CDN type) are added so cache purges reach it.
-- **Sitemap host:** change `origin` in the site's `sitemap.yaml` (and `default-sitemap.yaml`) to
-  `https://careers.blueshieldca.com`, then rebuild the sitemap.
+- **Sitemap host:** change `origin` in the site's `sitemap.yaml` (site configuration) to the
+  production domain (e.g. `https://www.blueshieldca.com`), then rebuild the sitemap.
 - **Code on `main`:** the live site (`aem.live`) serves the `main` branch, which is still the
   repository template; the code is merged to `main` only when the team decides.
 - **Consent and analytics:** OneTrust uses its production configuration on `*.aem.live` and
